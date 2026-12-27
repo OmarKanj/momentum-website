@@ -251,9 +251,10 @@
             <footer>
                 <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
                 <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p style="margin-top: 16px;">&copy; 2024 Momentum. All rights reserved.</p>
+                <p style="margin-top: 16px;">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
             </footer>
         </article>
     </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

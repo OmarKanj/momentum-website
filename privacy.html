@@ -89,9 +89,10 @@
 
             <footer>
                 <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p>&copy; 2024 Momentum. All rights reserved.</p>
+                <p>&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
             </footer>
         </article>
     </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
