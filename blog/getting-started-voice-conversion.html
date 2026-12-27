@@ -3,208 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Getting Started with Voice Conversion: Beginner's Guide | Momentum</title>
-    <meta name="description" content="Complete beginner's guide to voice conversion. Learn the basics of RVC, how to get started, and create your first voice transformation with Momentum.">
-    <meta name="keywords" content="voice conversion guide, RVC beginner, start voice AI, learn voice conversion, voice transformation tutorial">
-    <meta name="author" content="Momentum Team">
+    <title>Your First Voice Conversion: A Beginner's Guide | Momentum</title>
+    <meta name="description" content="Install Momentum, record a clip, convert it and fix the most common problems. A step-by-step first conversion for complete beginners.">
+    <meta name="keywords" content="voice conversion beginner, first voice conversion, Momentum tutorial, RVC tutorial">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/getting-started-voice-conversion.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Getting Started with Voice Conversion: Beginner's Guide">
+    <meta property="og:title" content="Your First Voice Conversion: A Beginner&#x27;s Guide">
+    <meta property="og:description" content="Install Momentum, record a clip, convert it and fix the most common problems. A step-by-step first conversion for complete beginners.">
     <meta property="og:url" content="https://momentumrvc.app/blog/getting-started-voice-conversion.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:site_name" content="Momentum">
+    <meta property="og:image" content="https://momentumrvc.app/icon.png">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"HowTo","name":"Getting Started with Voice Conversion","datePublished":"2024-04-20T10:00:00Z"}
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Your First Voice Conversion: A Beginner's Guide", "description": "Install Momentum, record a clip, convert it and fix the most common problems. A step-by-step first conversion for complete beginners.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/getting-started-voice-conversion.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; text-decoration: none; color: #0a0a0a; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        h3 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
-        p { margin-bottom: 20px; color: #525252; }
-        ul, ol { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; }
-        .step { background: #e5f7ef; border-left: 4px solid #10b981; padding: 20px; margin: 24px 0; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-    <div class="container">
-        <article>
-            <h1>Getting Started with Voice Conversion: Beginner's Guide</h1>
-            <div class="meta"><time datetime="2024-04-20">April 20, 2024</time> • 10 min read</div>
-            <p>Welcome to the world of voice conversion! This comprehensive beginner's guide will take you from zero to creating your first voice transformations using RVC technology. Whether you're a content creator, developer, or just curious about voice AI, this guide has everything you need to get started.</p>
-            <h2>What is Voice Conversion?</h2>
-            <p>Voice conversion is AI technology that transforms one voice into another while preserving the original speech content, timing, and expression. Unlike simple pitch shifting, modern RVC (Retrieval-based Voice Conversion) creates natural-sounding transformations.</p>
-            <div class="highlight">
-                <p><strong>Key Concept:</strong> Voice conversion changes WHO speaks, not WHAT is spoken. The words, emotions, and timing remain the same—only the voice characteristics change.</p>
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>Your First Voice Conversion: A Beginner's Guide</h1>
             </div>
-            <h2>What You'll Need</h2>
-            <p>To get started with voice conversion, gather these essentials:</p>
-            <ul>
-                <li><strong>Software:</strong> <a href="/">Momentum</a> (free for Windows, macOS, Linux)</li>
-                <li><strong>Voice Model:</strong> ONNX format RVC model</li>
-                <li><strong>Audio Input:</strong> Recording or audio file to convert</li>
-                <li><strong>Headphones:</strong> To properly hear results</li>
-                <li><strong>Microphone:</strong> Optional, for recording your own audio</li>
-            </ul>
-            <h2>Step-by-Step: Your First Voice Conversion</h2>
-            <div class="step">
-                <h3>Step 1: Download and Install Momentum</h3>
-                <ol>
-                    <li>Visit <a href="/">Momentum download page</a></li>
-                    <li>Choose your operating system (Windows, macOS, or Linux)</li>
-                    <li>Download the installer</li>
-                    <li>Run installation following platform-specific instructions</li>
-                    <li>Launch Momentum</li>
-                </ol>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55.6L4 37.5L8 68.6L12 29.8L16 69.8L20 24.4L24 71.4L28 28.1L32 70.7L36 35.8L40 65.9L44 37.7L48 54.4L52 49.2L56 51.3L60 48.6L64 50.8L68 42.4L72 65.7L76 36.0L80 74.7L84 21.4L88 79.8L92 23.1L96 78.6L100 23.1L104 77.7L108 28.2L112 66.2L116 34.7L120 64.8L124 44.4L128 50.9L132 48.7L136 55.9L140 41.0L144 62.3L148 34.9L152 73.2L156 29.1L160 64.9L164 24.5L168 64.9L172 32.1L176 65.8L180 37.6L184 64.5L188 37.4L192 55.3L196 48.7L200 51.3L204 46.7L208 56.2L212 39.0L216 61.5L220 40.5L224 60.9L228 35.8L232 63.0L236 37.5L240 68.4L244 30.8L248 65.5L252 33.2L256 65.4L260 33.4L264 71.4L268 28.8L272 62.9L276 34.0L280 63.3L284 35.6L288 66.4L292 34.1L296 63.7L300 38.9L304 58.1L308 46.2L312 51.1L316 48.8L320 51.3L324 48.7L328 55.0L332 34.4L336 65.1L340 31.9L344 65.2L348 35.8L352 55.5L356 48.6L360 51.2L364 48.9L368 50.8L372 48.8L376 53.7L380 39.2L384 64.5L388 35.8L392 68.3L396 29.0L400 74.6L404 32.1L408 67.8L412 27.1L416 73.7L420 30.3L424 80.9L428 26.8L432 73.3L436 21.7L440 73.9L444 24.1L448 73.5L452 31.4L456 71.0L460 30.4L464 65.5L468 37.9L472 56.2L476 48.7L480 51.2L484 46.1L488 55.9L492 37.4L496 61.8L500 35.0L504 68.2L508 36.7L512 67.4L516 32.2L520 68.8L524 36.4L528 61.4L532 41.8L536 57.0L540 45.1L544 51.2L548 48.9L552 55.0L556 39.3L560 70.3L564 26.2L568 71.9L572 21.5L576 79.1L580 19.9L584 75.3L588 25.8L592 66.9L596 37.1L600 55.0L604 49.2L608 51.0L612 43.3L616 61.0L620 38.0L624 71.7L628 33.0L632 78.0L636 23.7L640 67.2L644 27.6L648 66.8L652 34.4L656 66.2L660 34.5L664 58.7L668 45.0L672 51.2L676 49.1L680 55.0L684 41.2L688 65.4L692 25.0L696 70.7L700 29.6L704 71.5L708 28.0L712 79.6L716 19.9L720 72.9L724 35.4L728 66.3L732 41.2L736 57.2L740 49.2L744 50.8L748 49.1L752 50.8L756 46.0L760 60.7L764 39.4L768 65.1L772 32.0L776 70.0L780 26.4L784 73.5L788 28.0L792 76.5L796 25.7L800 79.6L804 20.0L808 74.7L812 27.9L816 69.6L820 30.8L824 79.3L828 27.2L832 69.1L836 35.0L840 63.6L844 36.9L848 67.8L852 35.3L856 59.4L860 44.4L864 50.9L868 48.7L872 51.2L876 48.7L880 51.1L884 44.5L888 61.5L892 34.9L896 72.6L900 29.8L904 66.5L908 44.0L912 50.9L916 49.2L920 54.4L924 42.1L928 64.5L932 30.2L936 73.1L940 29.4L944 68.4L948 24.5L952 70.5L956 20.3L960 76.0L964 17.5L968 80.7L972 26.6L976 81.2L980 21.5L984 74.7L988 30.7L992 77.1L996 33.1L1000 67.8L1004 32.1L1008 65.1L1012 40.4L1016 55.3L1020 49.1L1024 50.9L1028 41.8L1032 62.7L1036 26.8L1040 72.9L1044 20.7L1048 76.2L1052 10.1L1056 92.4L1060 20.8L1064 90.5L1068 14.4L1072 81.1L1076 26.2L1080 64.6L1084 38.6L1088 51.1L1092 48.7L1096 56.4L1100 38.9L1104 65.4L1108 27.0L1112 76.0L1116 25.9L1120 78.0L1124 23.6L1128 68.7L1132 27.6L1136 69.1L1140 37.1L1144 55.6L1148 49.0L1152 51.0L1156 48.9L1160 59.3L1164 34.1L1168 69.6L1172 27.8L1176 77.7L1180 19.6L1184 90.0L1188 22.5L1192 90.7L1196 25.2L1200 76.6"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>2 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#step-1-install-momentum">Step 1: Install Momentum</a></li><li><a href="#step-2-choose-a-voice">Step 2: Choose a voice</a></li><li><a href="#step-3-record-a-short-clip">Step 3: Record a short clip</a></li><li><a href="#step-4-convert-it">Step 4: Convert it</a></li><li><a href="#step-5-improve-it">Step 5: Improve it</a></li><li><a href="#step-6-save-it">Step 6: Save it</a></li><li><a href="#before-you-share-it">Before you share it</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>This guide takes you from nothing installed to a finished clip. You don't need any experience with AI or audio.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A computer with Windows, Linux, or macOS on Apple silicon</li>
+<li>A microphone. The one in your laptop or headset is fine for a test</li>
+<li>Headphones, because laptop speakers hide most problems</li>
+<li>A quiet room</li>
+</ul>
+<h2 id="step-1-install-momentum">Step 1: Install Momentum</h2>
+<p>Download it from the <a href="/">home page</a>. Your system will probably show a warning, because the app isn't code-signed. The <a href="/blog/momentum-features-guide.html">Momentum guide</a> explains what to do on each system.</p>
+<h2 id="step-2-choose-a-voice">Step 2: Choose a voice</h2>
+<figure><img src="/images/momentum-app.png" alt="Momentum's main window: a Model menu, Record and Import Audio on the left, and a Pitch Shift slider, Convert Voice button and Output list on the right" width="1100" height="733" loading="lazy"><figcaption>Momentum's main window before a model is selected.</figcaption></figure>
+<p>Open the <strong>Model</strong> menu and choose a voice. Version 1.1.0 includes a default repository of experimental models, so you have something to start with. For your first try, choose a voice in roughly the same range as your own. It needs less adjustment.</p>
+<h2 id="step-3-record-a-short-clip">Step 3: Record a short clip</h2>
+<p>Press <strong>Record</strong> and speak for about 10 seconds. If you're not sure what to say, use this:</p>
+<div class="highlight"><p>"The kettle was already whistling when she got home. Who put that on? She stopped in the hallway, and listened."</p></div>
+<p>It has a statement, a question and a pause, so you'll hear how the voice handles each one. Three tips:</p>
+<ul>
+<li>Stay about a hand's width from the microphone.</li>
+<li>Turn off fans and music.</li>
+<li>Put some feeling into it. The model copies your delivery.</li>
+</ul>
+<p>Already have a file? Use <strong>Import Audio</strong>, or drag it onto the box. Choose one with a single speaker and no music.</p>
+<h2 id="step-4-convert-it">Step 4: Convert it</h2>
+<p>Leave <strong>Pitch Shift</strong> at 0 and press <strong>Convert Voice</strong>. Then play the result in the <strong>Output</strong> list.</p>
+<figure class="small"><img src="/images/momentum-output.png" alt="Pitch Shift set to 3 semitones, the Convert Voice button, and one converted WAV file in the Output list with an Export button" width="660" height="524" loading="lazy"><figcaption>After a conversion: pitch at +3 semitones and one result ready to export.</figcaption></figure>
+<h2 id="step-5-improve-it">Step 5: Improve it</h2>
+<p>Change one thing at a time, so you know what made the difference.</p>
+<div class="scroll"><table><thead><tr><th>What you hear</th><th>Change this</th></tr></thead><tbody>
+<tr><td>Too low, or growling</td><td>Raise Pitch Shift by 2 or 3</td></tr>
+<tr><td>Too high, or squeaky</td><td>Lower Pitch Shift by 2 or 3</td></tr>
+<tr><td>Hiss, buzz or a metallic edge</td><td>Record again somewhere quieter, closer to the microphone</td></tr>
+<tr><td>Some words are slurred</td><td>Record again, slightly slower and clearer</td></tr>
+<tr><td>Clear, but boring</td><td>Record again with more energy</td></tr>
+</tbody></table></div>
+<p>Two of these five fixes are a setting. The other three are a better recording, which is a fair picture of voice conversion in general.</p>
+<h2 id="step-6-save-it">Step 6: Save it</h2>
+<p>Press <strong>Export</strong> to save the result as a WAV file. Keep your original recording too, in case you want to try a different voice later.</p>
+<h2 id="before-you-share-it">Before you share it</h2>
+<ul>
+<li>Only use voices you have permission to use.</li>
+<li>Say that the voice was converted, especially if someone could take it for a real person. <a href="https://support.google.com/youtube/answer/14328491">YouTube requires this</a> for realistic altered content.</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="/blog/pitch-control-guide.html">Work out the right pitch</a> instead of guessing</li>
+<li><a href="/blog/audio-quality-optimization.html">Get cleaner recordings</a></li>
+<li><a href="/blog/best-rvc-models-2024.html">Choose a better voice model</a></li>
+<li><a href="/blog/what-is-rvc-voice-conversion.html">Understand what RVC is doing</a></li>
+</ul>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://github.com/OmarKanj/momentum-website/releases">Momentum releases</a>: downloads for Windows, macOS and Linux</li><li><a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/faq_en.md">RVC FAQ</a>: answers from the developers of RVC</li><li><a href="https://support.google.com/youtube/answer/14328491">YouTube: disclosing GenAI content</a>: when to label what you publish</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/momentum-features-guide.html">Momentum Guide: Every Control on the Main Screen</a></li><li><a href="/blog/how-to-use-onnx-models.html">How to Use ONNX Models for Voice Conversion</a></li><li><a href="/blog/pitch-control-guide.html">Pitch Control in Voice Conversion: Find the Right Setting</a></li></ul></section>
             </div>
-            <div class="step">
-                <h3>Step 2: Get Your First Voice Model</h3>
-                <p>Find an ONNX format voice model from community sources. Look for:</p>
-                <ul>
-                    <li>Clear documentation</li>
-                    <li>Positive user reviews</li>
-                    <li>Sample audio demonstrations</li>
-                    <li>Compatible format (.onnx extension)</li>
-                </ul>
-                <p>Download and save the model to a dedicated folder.</p>
-            </div>
-            <div class="step">
-                <h3>Step 3: Load Your Model</h3>
-                <ol>
-                    <li>Open Momentum application</li>
-                    <li>Navigate to model loading interface</li>
-                    <li>Click "Load Model" or drag-and-drop your .onnx file</li>
-                    <li>Wait for validation and initialization</li>
-                    <li>Model name appears when successfully loaded</li>
-                </ol>
-            </div>
-            <div class="step">
-                <h3>Step 4: Prepare Your Audio</h3>
-                <p>You can either:</p>
-                <ul>
-                    <li><strong>Import existing audio:</strong> Click import and select your audio file</li>
-                    <li><strong>Record new audio:</strong> Use built-in recording feature</li>
-                </ul>
-                <p>For best results, use clean audio without background noise.</p>
-            </div>
-            <div class="step">
-                <h3>Step 5: Configure Basic Settings</h3>
-                <p>Start with these recommended settings:</p>
-                <ul>
-                    <li><strong>Pitch:</strong> 0 semitones (adjust later based on results)</li>
-                    <li><strong>Index Rate:</strong> 0.7 (balanced quality)</li>
-                    <li><strong>Filter Radius:</strong> 3 (moderate smoothing)</li>
-                </ul>
-            </div>
-            <div class="step">
-                <h3>Step 6: Apply Voice Conversion</h3>
-                <ol>
-                    <li>Review your loaded model and audio</li>
-                    <li>Click "Convert" or "Process" button</li>
-                    <li>Wait for processing to complete</li>
-                    <li>Listen to the result</li>
-                </ol>
-            </div>
-            <div class="step">
-                <h3>Step 7: Refine and Adjust</h3>
-                <p>If the result isn't perfect:</p>
-                <ul>
-                    <li>Try adjusting pitch (+/- 2 semitones at a time)</li>
-                    <li>Modify index rate for more/less target voice characteristics</li>
-                    <li>Change filter radius for different smoothness levels</li>
-                    <li>Process again with new settings</li>
-                </ul>
-            </div>
-            <div class="step">
-                <h3>Step 8: Export Your Result</h3>
-                <ol>
-                    <li>Once satisfied with the conversion</li>
-                    <li>Click "Export" or "Save"</li>
-                    <li>Choose output format and location</li>
-                    <li>Save your converted audio</li>
-                </ol>
-            </div>
-            <h2>Understanding the Parameters</h2>
-            <h3>Pitch</h3>
-            <p>Controls fundamental frequency. Adjust when converting between different voice ranges (e.g., male to female typically needs +8 to +12 semitones).</p>
-            <h3>Index Rate</h3>
-            <p>Determines how strongly the target voice characteristics are applied. Higher values = more target voice similarity.</p>
-            <h3>Filter Radius</h3>
-            <p>Smooths pitch variations. Higher values create smoother output but may reduce natural expressiveness.</p>
-            <h2>Common Beginner Mistakes</h2>
-            <ul>
-                <li><strong>Using poor quality input audio:</strong> Start with clean recordings</li>
-                <li><strong>Extreme parameter values:</strong> Make small adjustments</li>
-                <li><strong>Wrong model for use case:</strong> Match model to your needs</li>
-                <li><strong>Skipping testing:</strong> Try short clips before processing long files</li>
-                <li><strong>Ignoring input volume:</strong> Normalize audio before processing</li>
-            </ul>
-            <h2>Tips for Success</h2>
-            <div class="highlight">
-                <ul>
-                    <li>Start with simple, clear speech recordings</li>
-                    <li>Experiment with one parameter at a time</li>
-                    <li>Save settings that work well for future use</li>
-                    <li>Listen on quality headphones to hear details</li>
-                    <li>Practice with different models and audio types</li>
-                    <li>Join communities to learn from others</li>
-                </ul>
-            </div>
-            <h2>Next Steps</h2>
-            <p>Once you're comfortable with basics, explore:</p>
-            <ul>
-                <li><a href="/blog/audio-quality-optimization.html">Audio quality optimization</a></li>
-                <li><a href="/blog/pitch-control-guide.html">Advanced pitch control</a></li>
-                <li><a href="/blog/best-rvc-models-2024.html">Finding best voice models</a></li>
-                <li><a href="/blog/voice-cloning-tutorial.html">Creating your own models</a></li>
-            </ul>
-            <h2>Learning Resources</h2>
-            <p>Continue your voice conversion journey:</p>
-            <ul>
-                <li>Read other <a href="/blog/">Momentum blog articles</a></li>
-                <li>Watch tutorial videos</li>
-                <li>Join community forums and discussions</li>
-                <li>Experiment with different techniques</li>
-                <li>Share your creations (with proper disclosure)</li>
-            </ul>
-            <h2>Responsible Use</h2>
-            <p>As you begin your voice conversion journey, remember:</p>
-            <ul>
-                <li>Always obtain consent before using someone's voice</li>
-                <li>Disclose when content uses voice conversion</li>
-                <li>Respect intellectual property and privacy</li>
-                <li>Use technology ethically and responsibly</li>
-            </ul>
-            <p>Congratulations on starting your voice conversion journey! With practice, you'll soon be creating professional-quality voice transformations.</p>
-            <a href="/" class="cta">Download Momentum - Start Creating</a>
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p>&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

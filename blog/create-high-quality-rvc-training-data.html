@@ -4,146 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Create High-Quality Training Data for RVC | Momentum</title>
-    <meta name="description" content="Step-by-step guide to recording and cleaning audio data for training the best possible RVC models.">
+    <meta name="description" content="How to record, clean and organize audio for training an RVC voice model.">
     <meta name="keywords" content="RVC training data, audio dataset preparation, voice model training, dataset cleaning">
-    <meta name="author" content="Momentum Team">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/create-high-quality-rvc-training-data.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-
-    <!-- Open Graph -->
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
     <meta property="og:title" content="How to Create High-Quality Training Data for RVC">
-    <meta property="og:description" content="Step-by-step guide to recording and cleaning audio data for training the best possible RVC models.">
+    <meta property="og:description" content="How to record, clean and organize audio for training an RVC voice model.">
     <meta property="og:url" content="https://momentumrvc.app/blog/create-high-quality-rvc-training-data.html">
     <meta property="og:site_name" content="Momentum">
     <meta property="og:image" content="https://momentumrvc.app/icon.png">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Create High-Quality Training Data for RVC">
-    <meta name="twitter:description" content="Step-by-step guide to recording and cleaning audio data for training the best possible RVC models.">
-    <meta name="twitter:image" content="https://momentumrvc.app/icon.png">
-
-    <!-- Structured Data -->
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "How to Create High-Quality Training Data for RVC",
-        "description": "Step-by-step guide to recording and cleaning audio data for training the best possible RVC models.",
-        "datePublished": "2026-01-16T10:00:00Z",
-        "author": {
-            "@type": "Organization",
-            "name": "Momentum Team"
-        }
-    }
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Create High-Quality Training Data for RVC", "description": "How to record, clean and organize audio for training an RVC voice model.", "datePublished": "2026-03-14", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/create-high-quality-rvc-training-data.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; color: #0a0a0a; text-decoration: none; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        h3 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
-        p { margin-bottom: 20px; color: #525252; font-size: 16px; }
-        ul, ol { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; border-radius: 4px; }
-        code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; font-weight: 500; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-
-    <div class="container">
-        <article>
-            <h1>How to Create High-Quality Training Data for RVC</h1>
-            <div class="meta">
-                <time datetime="2026-01-16">Published on January 16, 2026</time> • 8 min read
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>How to Create High-Quality Training Data for RVC</h1>
             </div>
-
-            
-            <p>In the world of machine learning, there is a golden rule: "Garbage In, Garbage Out." This is nowhere more apparent than in Retrieval-based Voice Conversion (RVC). An RVC model is only as good as the data it was trained on. Whether you're trying to clone your own voice or create a unique character, the journey to a high-fidelity model begins with a professional-grade dataset. This guide covers the essential steps of recording, cleaning, and organizing your audio for optimal RVC training.</p>
-            
-            <h2>1. The Recording Environment: Silence is Golden</h2>
-            <p>RVC models are incredibly sensitive to background noise and room acoustics. If you train a model on audio with heavy reverb (echo), that reverb will become a permanent part of the model's vocal "DNA," appearing in every conversion you make.</p>
-            <div class="highlight">
-                <h3>The Ideal Recording Setup:</h3>
-                <ul>
-                    <li><strong>Treated Space:</strong> Use a dedicated vocal booth or a "closet studio" with clothes to dampen sound reflections.</li>
-                    <li><strong>Microphone Choice:</strong> A high-quality large-diaphragm condenser microphone (like an XLR-based Rode NT1 or Audio-Technica AT2020) is preferred over USB headsets.</li>
-                    <li><strong>Dry Signal:</strong> Disable all hardware and software processing—no EQ, no compression, and definitely no noise gates during the initial recording.</li>
-                </ul>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58.7L4 27.6L8 70.9L12 13.5L16 87.7L20 18.6L24 76.2L28 11.5L32 77.4L36 24.7L40 63.3L44 48.9L48 51.2L52 48.8L56 51.4L60 49.0L64 61.1L68 32.7L72 69.9L76 20.8L80 77.9L84 22.4L88 66.5L92 34.4L96 59.6L100 49.2L104 51.2L108 48.7L112 51.2L116 41.4L120 66.6L124 27.2L128 80.8L132 29.4L136 87.7L140 23.8L144 92.0L148 11.9L152 76.3L156 16.2L160 84.4L164 21.9L168 68.1L172 28.4L176 67.8L180 40.0L184 50.9L188 48.8L192 51.4L196 45.3L200 56.9L204 40.8L208 58.7L212 33.7L216 68.1L220 34.6L224 66.8L228 32.8L232 71.6L236 32.2L240 71.4L244 29.4L248 70.0L252 34.2L256 72.2L260 27.8L264 71.6L268 28.0L272 71.3L276 34.3L280 64.2L284 38.1L288 66.1L292 37.3L296 62.8L300 40.3L304 55.3L308 46.9L312 50.8L316 48.9L320 50.9L324 46.0L328 57.8L332 38.7L336 65.1L340 31.9L344 69.4L348 37.5L352 68.1L356 33.4L360 73.9L364 34.9L368 66.2L372 26.4L376 67.0L380 35.7L384 62.0L388 31.5L392 62.8L396 40.3L400 57.7L404 46.3L408 51.2L412 49.0L416 51.0L420 45.7L424 58.5L428 34.0L432 67.8L436 30.4L440 68.8L444 26.6L448 63.8L452 27.1L456 66.8L460 33.9L464 61.4L468 45.3L472 51.1L476 49.0L480 51.1L484 48.8L488 56.2L492 36.5L496 71.9L500 25.9L504 71.7L508 27.4L512 72.4L516 21.6L520 73.9L524 30.6L528 60.1L532 49.0L536 50.9L540 48.8L544 55.4L548 38.4L552 65.3L556 31.4L560 73.6L564 28.2L568 66.7L572 25.2L576 67.2L580 34.2L584 58.3L588 48.7L592 50.9L596 49.1L600 51.1L604 48.7L608 56.5L612 34.1L616 69.6L620 28.8L624 74.3L628 27.6L632 72.8L636 34.6L640 68.1L644 40.2L648 58.0L652 48.7L656 50.9L660 48.9L664 51.3L668 48.8L672 58.9L676 27.9L680 75.8L684 20.2L688 76.5L692 27.0L696 77.5L700 35.7L704 60.7L708 48.7L712 50.8L716 48.8L720 53.8L724 38.3L728 65.0L732 34.8L736 64.4L740 34.3L744 66.9L748 34.9L752 69.5L756 29.7L760 66.4L764 28.2L768 64.9L772 37.3L776 61.5L780 39.4L784 56.2L788 49.1L792 51.0L796 48.8L800 56.4L804 39.9L808 69.1L812 33.1L816 67.6L820 24.8L824 81.6L828 15.6L832 75.8L836 10.4L840 75.8L844 16.2L848 93.1L852 11.3L856 76.3L860 24.3L864 76.1L868 13.6L872 88.6L876 12.5L880 88.3L884 27.6L888 81.9L892 23.5L896 68.1L900 31.9L904 66.1L908 36.6L912 56.6L916 49.1L920 51.2L924 48.6L928 51.2L932 46.2L936 58.4L940 38.6L944 58.7L948 36.7L952 67.0L956 34.6L960 65.6L964 31.9L968 66.6L972 32.3L976 63.1L980 36.6L984 67.0L988 34.4L992 61.5L996 34.5L1000 63.8L1004 42.9L1008 57.8L1012 46.0L1016 51.3L1020 48.9L1024 56.4L1028 37.0L1032 70.5L1036 24.5L1040 69.8L1044 19.9L1048 83.7L1052 16.1L1056 81.9L1060 30.6L1064 72.8L1068 35.8L1072 58.2L1076 48.7L1080 51.2L1084 48.9L1088 51.3L1092 48.6L1096 61.0L1100 32.1L1104 76.6L1108 23.8L1112 90.4L1116 13.7L1120 82.9L1124 15.5L1128 74.2L1132 24.7L1136 61.4L1140 49.2L1144 51.4L1148 48.8L1152 55.1L1156 38.8L1160 67.0L1164 33.9L1168 63.7L1172 31.8L1176 69.9L1180 36.1L1184 63.4L1188 41.5L1192 55.3L1196 48.7L1200 50.9"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-03-14">March 14, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#1-the-recording-environment-silence-is-golden">1. The Recording Environment: Silence is Golden</a></li><li><a href="#2-content-and-performance-coverage-matters">2. Content and Performance: Coverage Matters</a></li><li><a href="#3-preprocessing-the-secret-sauce-of-high-quality">3. Preprocessing: The "Secret Sauce" of High Quality</a></li><li><a href="#4-dataset-organization-and-slicing">4. Dataset Organization and Slicing</a></li><li><a href="#5-validation-and-pruning">5. Validation and Pruning</a></li><li><a href="#conclusion">Conclusion</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>In the world of machine learning, there is a golden rule: "Garbage In, Garbage Out." This is nowhere more apparent than in Retrieval-based Voice Conversion (RVC). An RVC model is only as good as the data it was trained on. Whether you're trying to clone your own voice or create a unique character, the journey to a high-fidelity model begins with a professional-grade dataset. This guide covers the essential steps of recording, cleaning, and organizing your audio for optimal RVC training.</p>
+<h2 id="1-the-recording-environment-silence-is-golden">1. The Recording Environment: Silence is Golden</h2>
+<p>RVC models are incredibly sensitive to background noise and room acoustics. If you train a model on audio with heavy reverb (echo), that reverb will become a permanent part of the model's vocal "DNA," appearing in every conversion you make.</p>
+<div class="highlight">
+<h3>The Ideal Recording Setup:</h3>
+<ul>
+<li><strong>Treated Space:</strong> Use a dedicated vocal booth or a "closet studio" with clothes to dampen sound reflections.</li>
+<li><strong>Microphone Choice:</strong> A good condenser microphone (such as the Rode NT1 or Audio-Technica AT2020) is a better choice than a USB headset.</li>
+<li><strong>Dry Signal:</strong> Disable all hardware and software processing—no EQ, no compression, and definitely no noise gates during the initial recording.</li>
+</ul>
+</div>
+<h2 id="2-content-and-performance-coverage-matters">2. Content and Performance: Coverage Matters</h2>
+<p>An RVC model needs to understand how a voice behaves across the entire phonetic spectrum and dynamic range. A dataset consisting only of calm reading may struggle when the user tries to shout or whisper.</p>
+<p>Aim for <strong>10 to 50 minutes</strong> of "clean speech" time, the range RVC's own FAQ recommends. The FAQ says 5 to 10 minutes can be enough for a very clean, distinctive voice.</p>
+<ul>
+<li><strong>Phonetic Diversity:</strong> Read "phonetically balanced" scripts (like the Harvard Sentences) to ensure all sounds in the language are covered.</li>
+<li><strong>Emotional Range:</strong> Include segments of excited, sad, angry, and whispered speech.</li>
+<li><strong>Pitch Variety:</strong> If the target voice is for singing, ensure the dataset includes a wide range of musical notes and vocal runs.</li>
+</ul>
+<h2 id="3-preprocessing-the-secret-sauce-of-high-quality">3. Preprocessing: The "Secret Sauce" of High Quality</h2>
+<p>Even the best recordings need cleaning. Preprocessing is the stage where you remove everything that <em>isn't</em> the voice.</p>
+<div class="highlight">
+<h3>Essential Cleaning Steps:</h3>
+<ul>
+<li><strong>Noise Removal:</strong> Use a denoise model in Ultimate Vocal Remover (UVR), or a noise reduction tool such as Audacity's, to reduce room hiss. MDX-Net models are for separating a voice from music.</li>
+<li><strong>De-Reverb:</strong> If your room wasn't perfectly treated, use a de-reverb plugin (like iZotope RX or specialized UVR models) to dry out the signal.</li>
+<li><strong>Loudness Normalization:</strong> Use a tool like Audacity or a Python script to normalize peaks to about -3dB. RVC also normalizes volume in its own preprocessing, so this step is mainly about consistent source files.</li>
+</ul>
+</div>
+<h2 id="4-dataset-organization-and-slicing">4. Dataset Organization and Slicing</h2>
+<p>RVC's preprocessing splits audio at silences and into chunks of about 4 seconds, so you don't have to slice everything by hand. Pre-cutting very long files can still help, and the FAQ suggests it as a fix for memory errors.</p>
+<ul>
+<li><strong>Slicing:</strong> Use an automated tool like 'Audio Slicer' or 'Slicer-GUI' to break long recordings at natural silences.</li>
+<li><strong>Format:</strong> Save all files as mono, 44.1kHz or 48kHz WAV files. Avoid MP3 or other compressed formats as they introduce artifacts that the AI will try to learn.</li>
+<li><strong>Naming:</strong> While not strictly necessary for the AI, naming your files (e.g., <code>vox_01.wav</code>, <code>vox_02.wav</code>) helps you stay organized.</li>
+</ul>
+<h2 id="5-validation-and-pruning">5. Validation and Pruning</h2>
+<p>Before you hit the "Train" button, listen to a random sample of your sliced clips. Look for:</p>
+<div class="highlight">
+<ul>
+<li>Clips with background clicks or pops.</li>
+<li>Clips where the voice is cut off mid-word.</li>
+<li>Segments that contain only silence or heavy breathing (remove these).</li>
+</ul>
+</div>
+<h2 id="conclusion">Conclusion</h2>
+<p>Creating a high-quality RVC dataset is a labor of love. It requires patience and attention to detail. However, the reward—a voice model that stays close to the original speaker—is well worth the effort. By following these professional standards, you're setting yourself up for success in the fascinating world of voice AI.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/faq_en.md">RVC WebUI FAQ (English)</a>: Recommended dataset length, epoch counts and fixes for common training errors.</li><li><a href="https://www.cs.columbia.edu/~hgs/audio/harvard.html">Harvard Sentences</a>: A public list of phonetically balanced sentences to read aloud.</li><li><a href="https://github.com/openvpi/audio-slicer">openvpi/audio-slicer (GitHub repository)</a>: An open-source script that cuts long recordings at silences.</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/voice-datasets-training.html">Voice Datasets for Training: Best Practices Guide</a></li><li><a href="/blog/fine-tuning-rvc-vocal-characteristics.html">Fine-Tuning RVC Models for Vocal Characteristics</a></li><li><a href="/blog/voice-cloning-tutorial.html">Voice Cloning Tutorial: Step-by-Step Guide for Beginners</a></li></ul></section>
             </div>
-
-            <h2>2. Content and Performance: Coverage Matters</h2>
-            <p>An RVC model needs to understand how a voice behaves across the entire phonetic spectrum and dynamic range. A dataset consisting only of calm reading will fail when the user tries to shout or whisper.</p>
-            <p>Aim for <strong>10 to 40 minutes</strong> of "clean speech" time. While some models can work with 5 minutes, 20+ minutes is the sweet spot for professional results.</p>
-            <ul>
-                <li><strong>Phonetic Diversity:</strong> Read "phonetically balanced" scripts (like the Harvard Sentences) to ensure all sounds in the language are covered.</li>
-                <li><strong>Emotional Range:</strong> Include segments of excited, sad, angry, and whispered speech.</li>
-                <li><strong>Pitch Variety:</strong> If the target voice is for singing, ensure the dataset includes a wide range of musical notes and vocal runs.</li>
-            </ul>
-
-            <h2>3. Preprocessing: The "Secret Sauce" of High Quality</h2>
-            <p>Even the best recordings need cleaning. Preprocessing is the stage where you remove everything that *isn't* the voice.</p>
-            <div class="highlight">
-                <h3>Essential Cleaning Steps:</h3>
-                <ul>
-                    <li><strong>Noise Removal:</strong> Use AI-based tools like UVR5 (Ultimate Vocal Remover) with the 'De-Noise' or 'MDX-Net' models to strip away room hiss.</li>
-                    <li><strong>De-Reverb:</strong> If your room wasn't perfectly treated, use a de-reverb plugin (like iZotope RX or specialized UVR models) to dry out the signal.</li>
-                    <li><strong>Loudness Normalization:</strong> Use a tool like Audacity or a Python script to normalize your clips to -3dB. This ensures the training algorithm isn't confused by varying volumes.</li>
-                </ul>
-            </div>
-
-            <h2>4. Dataset Organization and Slicing</h2>
-            <p>RVC training scripts require audio to be sliced into small segments (typically 5 to 15 seconds long). Large, 20-minute files can cause memory issues and slow down the training process.</p>
-            <ul>
-                <li><strong>Slicing:</strong> Use an automated tool like 'Audio Slicer' or 'Slicer-GUI' to break long recordings at natural silences.</li>
-                <li><strong>Format:</strong> Save all files as mono, 44.1kHz or 48kHz WAV files. Avoid MP3 or other compressed formats as they introduce artifacts that the AI will try to learn.</li>
-                <li><strong>Naming:</strong> While not strictly necessary for the AI, naming your files (e.g., `vox_01.wav`, `vox_02.wav`) helps you stay organized.</li>
-            </ul>
-
-            <h2>5. Validation and Pruning</h2>
-            <p>Before you hit the "Train" button, listen to a random sample of your sliced clips. Look for:</p>
-            <div class="highlight">
-                <ul>
-                    <li>Clips with background clicks or pops.</li>
-                    <li>Clips where the voice is cut off mid-word.</li>
-                    <li>Segments that contain only silence or heavy breathing (remove these).</li>
-                </ul>
-            </div>
-
-            <h2>Conclusion</h2>
-            <p>Creating a high-quality RVC dataset is a labor of love. It requires patience and attention to detail. However, the reward—a voice model that is indistinguishable from the original source—is well worth the effort. By following these professional standards, you're setting yourself up for success in the fascinating world of voice AI.</p>
-        
-
-            <a href="/" class="cta">Explore Voice AI with Momentum</a>
-
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p style="margin-top: 16px;">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

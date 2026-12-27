@@ -3,98 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real-Time Voice Conversion: Technology and Applications | Momentum</title>
-    <meta name="description" content="Explore real-time voice conversion technology, learn how it works, and discover applications for live streaming, gaming, and communication.">
-    <meta name="keywords" content="real-time voice conversion, live voice changing, streaming voice AI, real-time RVC">
-    <meta name="author" content="Momentum Team">
+    <title>Real-Time Voice Conversion: Where the Delay Comes From | Momentum</title>
+    <meta name="description" content="Why live voice changers lag, how to work out the delay for your own setup, and when recording first gives a better result.">
+    <meta name="keywords" content="real-time voice conversion, voice changer latency, RVC latency, live voice changer">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/real-time-voice-conversion.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Real-Time Voice Conversion: Technology and Applications">
+    <meta property="og:title" content="Real-Time Voice Conversion: Where the Delay Comes From">
+    <meta property="og:description" content="Why live voice changers lag, how to work out the delay for your own setup, and when recording first gives a better result.">
     <meta property="og:url" content="https://momentumrvc.app/blog/real-time-voice-conversion.html">
     <meta property="og:site_name" content="Momentum">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://momentumrvc.app/icon.png">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"Real-Time Voice Conversion: Technology and Applications","datePublished":"2024-02-25T10:00:00Z"}
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Real-Time Voice Conversion: Where the Delay Comes From", "description": "Why live voice changers lag, how to work out the delay for your own setup, and when recording first gives a better result.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/real-time-voice-conversion.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; text-decoration: none; color: #0a0a0a; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        p { margin-bottom: 20px; color: #525252; }
-        ul { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-    <div class="container">
-        <article>
-            <h1>Real-Time Voice Conversion: Technology and Applications</h1>
-            <div class="meta"><time datetime="2024-02-25">February 25, 2024</time> • 7 min read</div>
-            <p>Real-time voice conversion transforms voices instantly as you speak, opening exciting possibilities for live streaming, gaming, communication, and entertainment. This technology processes audio with minimal latency, enabling natural conversations with transformed voices.</p>
-            <h2>How Real-Time Conversion Works</h2>
-            <p>Real-time voice conversion faces unique challenges compared to offline processing. The system must analyze, transform, and output audio within milliseconds to maintain natural conversation flow.</p>
-            <h3>Latency Requirements</h3>
-            <ul>
-                <li><strong>Target Latency:</strong> Under 100ms for natural feel</li>
-                <li><strong>Processing Pipeline:</strong> Audio capture, analysis, conversion, output</li>
-                <li><strong>Buffer Management:</strong> Balance quality vs latency</li>
-            </ul>
-            <h2>Technical Challenges</h2>
-            <p>Real-time voice conversion must overcome several obstacles:</p>
-            <div class="highlight">
-                <ul>
-                    <li>Processing speed requirements</li>
-                    <li>Memory and computational constraints</li>
-                    <li>Maintaining audio quality under time pressure</li>
-                    <li>Hardware acceleration optimization</li>
-                </ul>
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>Real-Time Voice Conversion: Where the Delay Comes From</h1>
             </div>
-            <h2>Applications</h2>
-            <h3>Live Streaming</h3>
-            <p>Content creators use real-time voice conversion for character voices, privacy protection, and creative content without post-production delays.</p>
-            <h3>Gaming</h3>
-            <p>Gamers transform their voice for role-playing, character immersion, and anonymity in multiplayer environments.</p>
-            <h3>Virtual Meetings</h3>
-            <p>Professionals use voice conversion for privacy, accessibility, or presentation purposes in virtual conferences.</p>
-            <h2>Performance Optimization</h2>
-            <p>Achieving low latency requires:</p>
-            <ul>
-                <li>GPU acceleration for neural network inference</li>
-                <li>Optimized model architectures</li>
-                <li>Efficient audio buffering strategies</li>
-                <li>Parallel processing pipelines</li>
-            </ul>
-            <h2>Future Developments</h2>
-            <p>Real-time voice conversion continues advancing with better models, lower latency, improved quality, and more accessible implementations.</p>
-            <a href="/" class="cta">Explore Voice Conversion with Momentum</a>
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p>&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55.8L4 38.7L8 62.1L12 28.2L16 71.1L20 19.0L24 74.6L28 15.0L32 82.6L36 15.2L40 78.2L44 24.7L48 83.5L52 24.5L56 78.0L60 23.3L64 70.2L68 26.5L72 68.2L76 28.1L80 68.0L84 36.3L88 57.3L92 48.7L96 51.1L100 49.2L104 51.3L108 48.7L112 53.1L116 41.7L120 59.1L124 37.7L128 67.8L132 30.7L136 67.9L140 29.7L144 67.3L148 37.7L152 68.1L156 38.5L160 63.0L164 40.6L168 53.7L172 48.9L176 51.0L180 45.4L184 59.4L188 39.2L192 59.2L196 37.1L200 69.3L204 30.5L208 74.1L212 26.1L216 69.6L220 28.4L224 65.9L228 27.3L232 77.0L236 28.8L240 69.9L244 29.4L248 76.4L252 34.6L256 64.8L260 35.5L264 67.0L268 36.6L272 63.9L276 37.6L280 56.5L284 45.9L288 51.0L292 49.1L296 61.1L300 33.8L304 70.8L308 20.7L312 87.0L316 19.7L320 92.0L324 7.0L328 75.0L332 16.8L336 86.2L340 18.0L344 67.8L348 32.4L352 60.1L356 49.2L360 51.2L364 49.2L368 51.2L372 48.9L376 61.6L380 29.6L384 74.8L388 17.1L392 72.8L396 27.2L400 82.9L404 25.1L408 75.7L412 30.2L416 57.5L420 48.8L424 50.8L428 48.6L432 51.2L436 49.0L440 58.6L444 37.5L448 73.2L452 17.9L456 70.5L460 16.7L464 78.6L468 21.4L472 78.1L476 19.1L480 71.6L484 31.7L488 74.4L492 34.2L496 59.4L500 49.0L504 51.3L508 49.1L512 51.3L516 49.1L520 56.5L524 39.7L528 68.1L532 31.6L536 70.6L540 24.8L544 77.2L548 28.9L552 71.8L556 27.0L560 73.3L564 28.8L568 64.7L572 39.5L576 54.1L580 48.9L584 51.3L588 49.1L592 51.4L596 45.1L600 61.7L604 35.8L608 67.3L612 30.4L616 67.4L620 32.2L624 71.7L628 28.3L632 63.1L636 37.0L640 63.6L644 43.5L648 51.3L652 49.0L656 53.2L660 41.6L664 62.6L668 39.6L672 67.3L676 30.0L680 64.8L684 28.4L688 64.8L692 33.9L696 67.9L700 35.3L704 66.4L708 27.7L712 66.3L716 33.9L720 72.5L724 29.9L728 61.8L732 39.2L736 60.4L740 40.0L744 54.3L748 49.1L752 50.9L756 48.8L760 57.3L764 33.2L768 70.9L772 23.2L776 79.2L780 21.7L784 76.2L788 15.3L792 76.9L796 23.7L800 71.0L804 22.6L808 63.9L812 39.6L816 55.8L820 48.8L824 50.8L828 43.9L832 62.6L836 33.1L840 64.3L844 30.9L848 74.7L852 27.1L856 76.4L860 23.2L864 85.1L868 13.8L872 82.3L876 11.6L880 73.0L884 24.0L888 76.6L892 19.3L896 71.3L900 24.8L904 80.7L908 26.8L912 74.6L916 33.5L920 64.5L924 32.1L928 63.2L932 44.9L936 50.9L940 49.1L944 56.6L948 36.0L952 62.0L956 29.2L960 70.5L964 29.6L968 74.8L972 28.7L976 72.8L980 27.6L984 65.1L988 28.6L992 67.6L996 40.9L1000 55.1L1004 49.2L1008 51.0L1012 42.4L1016 65.5L1020 31.8L1024 68.2L1028 25.3L1032 72.7L1036 22.4L1040 73.0L1044 35.5L1048 61.5L1052 44.1L1056 50.9L1060 49.0L1064 51.4L1068 49.0L1072 54.0L1076 39.1L1080 67.2L1084 34.9L1088 69.1L1092 27.1L1096 74.5L1100 23.9L1104 68.8L1108 33.1L1112 63.7L1116 31.5L1120 63.8L1124 40.4L1128 56.6L1132 49.2L1136 50.9L1140 46.7L1144 56.4L1148 40.2L1152 59.9L1156 32.7L1160 70.1L1164 29.3L1168 72.1L1172 28.0L1176 62.2L1180 37.1L1184 67.0L1188 37.7L1192 59.9L1196 46.8L1200 50.8"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#the-four-parts-of-the-delay">The four parts of the delay</a></li><li><a href="#what-is-realistic">What is realistic</a></li><li><a href="#why-you-can-t-just-shrink-the-block">Why you can't just shrink the block</a></li><li><a href="#how-to-tune-a-live-setup">How to tune a live setup</a></li><li><a href="#live-or-recorded">Live or recorded?</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>A live voice changer has to listen, convert and play back while you are still talking. The hard part isn't only the AI model. Much of the delay comes from waiting for enough audio to work with, and a faster graphics card can't remove that.</p>
+<div class="highlight"><p><strong>Before you read on:</strong> <a href="/">Momentum</a> converts recordings. It isn't a live voice changer. This article explains live conversion so you can decide which approach you need.</p></div>
+<h2 id="the-four-parts-of-the-delay">The four parts of the delay</h2>
+<ol>
+<li><strong>Input buffer.</strong> Your audio driver collects a small batch of samples before handing them over.</li>
+<li><strong>Block.</strong> The voice changer waits until it has a chunk long enough to convert. With a 100 ms block, the first sound in the block has already waited 100 ms before any processing begins.</li>
+<li><strong>Model time.</strong> The network converts the block.</li>
+<li><strong>Output buffer.</strong> The driver queues the result for your headphones or virtual cable.</li>
+</ol>
+<figure><svg viewBox="0 0 640 140" role="img" aria-label="Example delay budget: 10 milliseconds of input buffer, 100 milliseconds filling the block, 40 milliseconds of model time and 10 milliseconds of output buffer, 160 milliseconds in total" font-family="-apple-system, Segoe UI, Roboto, sans-serif"><text x="20" y="24" font-size="15" font-weight="600" fill="#0a0a0a">Example budget: 160 ms from mouth to ear</text><rect x="20" y="40" width="38" height="54" fill="#d4d4d4" stroke="#0a0a0a"/><text x="39.0" y="72" text-anchor="middle" font-size="15" fill="#0a0a0a">in</text><rect x="58" y="40" width="375" height="54" fill="#0a0a0a" stroke="#0a0a0a"/><text x="245.5" y="72" text-anchor="middle" font-size="15" fill="#fff">filling a 100 ms block</text><rect x="433" y="40" width="150" height="54" fill="#a3a3a3" stroke="#0a0a0a"/><text x="508.0" y="72" text-anchor="middle" font-size="15" fill="#0a0a0a">model, 40 ms</text><rect x="583" y="40" width="38" height="54" fill="#d4d4d4" stroke="#0a0a0a"/><text x="602.0" y="72" text-anchor="middle" font-size="15" fill="#0a0a0a">out</text><text x="20" y="122" font-size="14" fill="#525252">Input and output driver buffers are 10 ms each in this example.</text></svg><figcaption>Illustrative numbers, not a benchmark. Waiting for the block to fill is often the largest part.</figcaption></figure>
+<h2 id="what-is-realistic">What is realistic</h2>
+<p>The RVC project <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/README.en.md">reports an end-to-end latency of 170 ms</a>, and 90 ms with ASIO input and output devices. It adds that the lower figure depends heavily on hardware driver support. Treat claims well below that with caution, and check whether they include the block and driver buffers or only the model time.</p>
+<p>For comparison, <a href="https://www.itu.int/rec/T-REC-G.114">ITU-T G.114</a>, the telecom guidance on voice delay, treats up to about 150 ms one way as fine for most conversation. In a call, the voice changer's delay is added to the network's.</p>
+<h2 id="why-you-can-t-just-shrink-the-block">Why you can't just shrink the block</h2>
+<p>Shorter blocks cut the delay, but they also give the model less to work with:</p>
+<ul>
+<li><strong>Pitch needs time.</strong> At 90 Hz, a low male voice, one vibration lasts about 11 ms. A pitch tracker needs several of them to be sure of the note.</li>
+<li><strong>Speech needs context.</strong> A consonant is hard to recognise without the sound on either side of it. Live tools re-use some earlier audio for this, which costs processing time.</li>
+<li><strong>Joins become audible.</strong> Each block has to be blended into the next. More blocks means more joins, and more chances of clicks or wobble.</li>
+</ul>
+<h2 id="how-to-tune-a-live-setup">How to tune a live setup</h2>
+<ol>
+<li>Start with a large block, around 250 ms, and confirm the voice sounds right.</li>
+<li>Look at the model time your software shows. It must stay comfortably below the block length, or audio will drop out.</li>
+<li>Reduce the block in small steps until quality suffers, then go back one step.</li>
+<li>On Windows, use an ASIO driver if your audio interface has one.</li>
+<li>Use wired headphones. Bluetooth adds its own delay.</li>
+<li>Test with your game or stream running, since they compete for the same graphics card.</li>
+</ol>
+<h2 id="live-or-recorded">Live or recorded?</h2>
+<div class="scroll"><table><thead><tr><th>You want to</th><th>Better fit</th><th>Why</th></tr></thead><tbody>
+<tr><td>Talk in voice chat or on stream</td><td>Live</td><td>People need to hear you now</td></tr>
+<tr><td>Make a video, podcast or voice line</td><td>Recorded</td><td>No delay limit, and you can redo a bad take</td></tr>
+<tr><td>Convert singing</td><td>Recorded</td><td>Small pitch errors are easy to hear in music</td></tr>
+<tr><td>Work without a strong graphics card</td><td>Recorded</td><td>Slow processing only means a longer wait</td></tr>
+</tbody></table></div>
+<p>If the result will be edited anyway, record first. The model can use the whole clip, and you can try several pitch settings on the same take.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/README.en.md">RVC project README</a>: the published latency figures and the real-time interface</li><li><a href="https://github.com/w-okada/voice-changer">VC Client (w-okada)</a>: an open-source live voice changer that supports RVC models</li><li><a href="https://www.itu.int/rec/T-REC-G.114">ITU-T G.114</a>: the telecom recommendation on one-way delay in conversation</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/low-latency-rvc-optimization.html">Optimizing RVC Models for Low-Latency Performance</a></li><li><a href="/blog/integrating-rvc-with-obs.html">Integrating RVC with OBS for Live Streaming</a></li><li><a href="/blog/voice-conversion-for-streamers.html">Voice Conversion for Streamers: Real-Time Engagement</a></li></ul></section>
+            </div>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -3,109 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pitch Control in Voice Conversion: Complete Guide | Momentum</title>
-    <meta name="description" content="Master pitch control for perfect voice conversion. Learn pitch adjustment techniques, formant shifting, and how to achieve natural-sounding results.">
-    <meta name="keywords" content="pitch control, voice pitch, RVC pitch adjustment, formant shifting, voice tuning">
-    <meta name="author" content="Momentum Team">
+    <title>Pitch Control in Voice Conversion: Find the Right Setting | Momentum</title>
+    <meta name="description" content="Work out a sensible pitch shift from two numbers, then fine-tune it by ear. Includes a semitone table and fixes for common problems.">
+    <meta name="keywords" content="RVC pitch, semitones, pitch shift, voice conversion settings, male to female pitch">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/pitch-control-guide.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Pitch Control in Voice Conversion: Complete Guide">
+    <meta property="og:title" content="Pitch Control in Voice Conversion: Find the Right Setting">
+    <meta property="og:description" content="Work out a sensible pitch shift from two numbers, then fine-tune it by ear. Includes a semitone table and fixes for common problems.">
     <meta property="og:url" content="https://momentumrvc.app/blog/pitch-control-guide.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:site_name" content="Momentum">
+    <meta property="og:image" content="https://momentumrvc.app/icon.png">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"HowTo","name":"Pitch Control in Voice Conversion","datePublished":"2024-03-01T10:00:00Z"}
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pitch Control in Voice Conversion: Find the Right Setting", "description": "Work out a sensible pitch shift from two numbers, then fine-tune it by ear. Includes a semitone table and fixes for common problems.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/pitch-control-guide.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; text-decoration: none; color: #0a0a0a; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        p { margin-bottom: 20px; color: #525252; }
-        ul { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; }
-        code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-    <div class="container">
-        <article>
-            <h1>Pitch Control in Voice Conversion: Complete Guide</h1>
-            <div class="meta"><time datetime="2024-03-01">March 1, 2024</time> • 9 min read</div>
-            <p>Pitch control is one of the most important parameters in voice conversion. Getting it right means natural-sounding results; getting it wrong leads to chipmunk voices or unnatural artifacts. This guide explains everything you need to know about pitch adjustment in RVC.</p>
-            <h2>Understanding Pitch</h2>
-            <p>Pitch refers to the fundamental frequency of voice. It's measured in Hertz (Hz) and determines whether a voice sounds high or low. Different voices have different pitch ranges:</p>
-            <ul>
-                <li><strong>Male voices:</strong> Typically 85-180 Hz</li>
-                <li><strong>Female voices:</strong> Typically 165-255 Hz</li>
-                <li><strong>Child voices:</strong> Typically 250-300 Hz</li>
-            </ul>
-            <h2>Pitch Adjustment in RVC</h2>
-            <p>RVC systems allow pitch adjustment to match source and target voice characteristics. The pitch parameter is usually measured in semitones:</p>
-            <div class="highlight">
-                <ul>
-                    <li><strong>+12 semitones:</strong> One octave higher</li>
-                    <li><strong>-12 semitones:</strong> One octave lower</li>
-                    <li><strong>+1 semitone:</strong> One musical half-step higher</li>
-                </ul>
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>Pitch Control in Voice Conversion: Find the Right Setting</h1>
             </div>
-            <h2>Finding the Right Pitch</h2>
-            <p>To determine the optimal pitch adjustment:</p>
-            <ol>
-                <li>Start with zero pitch adjustment</li>
-                <li>Listen to the output quality</li>
-                <li>Adjust in small increments (1-2 semitones)</li>
-                <li>Test with different phrases</li>
-                <li>Find the sweet spot for your use case</li>
-            </ol>
-            <h3>Male to Female Conversion</h3>
-            <p>Typically requires +8 to +12 semitones adjustment, though this varies based on individual voice characteristics.</p>
-            <h3>Female to Male Conversion</h3>
-            <p>Usually needs -8 to -12 semitones, but always test and adjust based on results.</p>
-            <h2>Formants and Pitch</h2>
-            <p>Formants are resonant frequencies that give voice its unique character. When changing pitch, consider formant preservation to avoid unnatural sounding results. Some RVC models handle this automatically.</p>
-            <h2>Common Pitch Problems</h2>
-            <h3>Chipmunk Effect</h3>
-            <p>Caused by excessive pitch increase. Reduce pitch adjustment or check formant settings.</p>
-            <h3>Robotic Sound</h3>
-            <p>Can occur from incorrect pitch detection or over-processing. Try adjusting filter radius parameter.</p>
-            <h2>Advanced Techniques</h2>
-            <p>For professional results:</p>
-            <ul>
-                <li>Use pitch automation for dynamic content</li>
-                <li>Combine with index rate adjustment</li>
-                <li>Test across different voice ranges</li>
-                <li>Consider gender-specific pitch ranges</li>
-            </ul>
-            <h2>Practice Makes Perfect</h2>
-            <p>Pitch control is both science and art. Experiment with different settings using <a href="/">Momentum</a> to develop an ear for optimal pitch adjustment.</p>
-            <a href="/" class="cta">Practice Pitch Control with Momentum</a>
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p>&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 57.4L4 37.8L8 69.3L12 30.2L16 73.0L20 22.4L24 74.5L28 23.7L32 79.7L36 19.1L40 86.9L44 25.2L48 68.7L52 31.1L56 60.1L60 48.8L64 50.8L68 48.9L72 51.1L76 42.0L80 64.7L84 35.6L88 71.1L92 24.6L96 78.2L100 24.8L104 87.2L108 25.3L112 72.5L116 15.8L120 73.5L124 27.8L128 75.0L132 24.2L136 75.2L140 36.9L144 62.2L148 42.1L152 51.2L156 49.0L160 51.2L164 38.1L168 73.8L172 25.2L176 81.8L180 25.8L184 77.7L188 24.0L192 76.6L196 41.5L200 50.9L204 48.7L208 51.2L212 49.1L216 50.8L220 44.9L224 61.2L228 34.8L232 70.1L236 26.8L240 73.1L244 29.8L248 72.7L252 30.8L256 69.3L260 31.4L264 70.8L268 28.5L272 62.0L276 44.9L280 50.9L284 49.0L288 51.1L292 46.6L296 57.9L300 39.9L304 61.7L308 40.6L312 64.3L316 36.0L320 64.4L324 30.3L328 67.1L332 35.4L336 63.1L340 31.7L344 67.1L348 27.7L352 69.8L356 37.2L360 70.7L364 38.3L368 69.4L372 39.3L376 60.1L380 35.9L384 59.7L388 41.5L392 56.3L396 47.4L400 51.2L404 49.2L408 61.5L412 27.6L416 66.9L420 21.4L424 72.5L428 26.4L432 80.1L436 21.5L440 72.8L444 25.7L448 67.3L452 33.7L456 60.8L460 49.0L464 50.8L468 49.2L472 50.8L476 42.8L480 58.5L484 37.8L488 72.2L492 29.0L496 71.9L500 31.5L504 71.9L508 34.7L512 62.7L516 42.8L520 51.2L524 49.2L528 51.1L532 48.6L536 56.2L540 34.7L544 65.4L548 28.6L552 79.7L556 25.5L560 75.6L564 27.1L568 80.9L572 27.8L576 79.1L580 34.9L584 64.2L588 33.9L592 57.7L596 48.7L600 51.1L604 42.8L608 62.5L612 33.7L616 73.9L620 28.3L624 80.7L628 27.5L632 69.2L636 29.4L640 79.8L644 21.8L648 72.4L652 23.8L656 68.7L660 34.2L664 68.6L668 33.1L672 64.5L676 43.2L680 50.8L684 48.8L688 50.9L692 48.7L696 59.8L700 32.6L704 72.1L708 26.2L712 74.0L716 11.6L720 83.8L724 13.7L728 79.8L732 11.4L736 73.0L740 17.8L744 65.6L748 35.7L752 59.8L756 48.9L760 51.2L764 46.6L768 57.2L772 38.2L776 64.5L780 37.8L784 64.7L788 35.5L792 67.2L796 33.5L800 68.3L804 31.0L808 65.3L812 30.2L816 65.3L820 32.0L824 67.0L828 36.1L832 56.4L836 44.7L840 51.1L844 48.7L848 59.8L852 31.0L856 71.7L860 28.0L864 74.3L868 23.5L872 72.5L876 30.5L880 57.1L884 49.0L888 51.3L892 49.2L896 51.3L900 48.9L904 55.5L908 38.7L912 69.6L916 27.6L920 68.2L924 29.3L928 80.2L932 18.0L936 75.2L940 24.4L944 77.4L948 33.7L952 70.2L956 37.9L960 55.9L964 48.9L968 51.2L972 48.8L976 50.8L980 48.9L984 57.4L988 39.6L992 66.8L996 30.4L1000 78.2L1004 30.3L1008 81.3L1012 28.6L1016 79.8L1020 17.0L1024 88.4L1028 24.5L1032 84.0L1036 22.6L1040 83.4L1044 12.6L1048 86.2L1052 12.0L1056 79.0L1060 29.6L1064 72.6L1068 22.8L1072 71.6L1076 28.1L1080 67.6L1084 39.1L1088 56.9L1092 48.6L1096 51.2L1100 49.1L1104 55.2L1108 40.9L1112 62.3L1116 33.9L1120 68.0L1124 30.3L1128 65.6L1132 32.0L1136 70.0L1140 29.9L1144 60.8L1148 40.9L1152 57.0L1156 48.7L1160 51.1L1164 49.1L1168 51.0L1172 49.0L1176 60.2L1180 27.5L1184 73.9L1188 22.2L1192 87.9L1196 9.2L1200 79.5"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#what-the-number-means">What the number means</a></li><li><a href="#typical-speaking-ranges">Typical speaking ranges</a></li><li><a href="#work-out-your-starting-point">Work out your starting point</a></li><li><a href="#fine-tune-by-ear">Fine-tune by ear</a></li><li><a href="#singing-is-different">Singing is different</a></li><li><a href="#why-rvc-doesn-t-sound-like-a-chipmunk">Why RVC doesn't sound like a chipmunk</a></li><li><a href="#fixing-common-problems">Fixing common problems</a></li><li><a href="#a-note-on-filter-radius">A note on "filter radius"</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>Pitch is usually the first setting to get right. If it's wrong, even a good model sounds strained, thin or muddy. You can get close with a little arithmetic, then finish by ear.</p>
+<h2 id="what-the-number-means">What the number means</h2>
+<p>Pitch is how fast the vocal folds vibrate, in hertz (Hz). Voice tools shift it in <strong>semitones</strong>, the distance between neighbouring piano keys. Twelve semitones is one octave, which doubles or halves the frequency.</p>
+<div class="scroll"><table><thead><tr><th>Shift (semitones)</th><th>Frequency</th><th>A 120 Hz voice becomes</th></tr></thead><tbody><tr><td>−12</td><td>×0.50</td><td>60 Hz</td></tr><tr><td>−7</td><td>×0.67</td><td>80 Hz</td></tr><tr><td>−5</td><td>×0.75</td><td>90 Hz</td></tr><tr><td>−3</td><td>×0.84</td><td>101 Hz</td></tr><tr><td>+3</td><td>×1.19</td><td>143 Hz</td></tr><tr><td>+5</td><td>×1.33</td><td>160 Hz</td></tr><tr><td>+7</td><td>×1.50</td><td>180 Hz</td></tr><tr><td>+12</td><td>×2.00</td><td>240 Hz</td></tr></tbody></table></div>
+<h2 id="typical-speaking-ranges">Typical speaking ranges</h2>
+<p>A typical adult male voice sits at <a href="https://en.wikipedia.org/wiki/Voice_frequency">about 90 to 155 Hz, and a typical adult female voice at 165 to 255 Hz</a>. These are averages. Plenty of people fall outside them, and everyone moves around within their range while talking.</p>
+<h2 id="work-out-your-starting-point">Work out your starting point</h2>
+<p>You need the average pitch of your recording and of the target voice. Free audio editors such as Praat can measure it. Then:</p>
+<div class="highlight"><p><strong>shift = 12 × log₂(target ÷ source)</strong></p><p>For example, from 120 Hz to 210 Hz: 12 × log₂(1.75) = 9.7, so start at +10.</p></div>
+<p>If you can't measure, try these:</p>
+<ul>
+<li>Similar voices: start at 0.</li>
+<li>Lower voice to higher voice: start between +7 and +12.</li>
+<li>Higher voice to lower voice: start between −7 and −12.</li>
+</ul>
+<h2 id="fine-tune-by-ear">Fine-tune by ear</h2>
+<ol>
+<li>Pick a 10-second clip with both quiet and lively speech.</li>
+<li>Convert it at your starting point, then at 2 semitones above and below.</li>
+<li>Keep the best of the three and repeat with steps of 1.</li>
+<li>Check the winner on a different clip before converting anything long.</li>
+</ol>
+<p>In <a href="/">Momentum</a>, this is the Pitch Shift slider. Each result is added to the Output list, so you can play versions one after another.</p>
+<figure class="small"><img src="/images/momentum-output.png" alt="Pitch Shift set to 3 semitones, the Convert Voice button, and one converted WAV file in the Output list with an Export button" width="660" height="524" loading="lazy"><figcaption>After a conversion: pitch at +3 semitones and one result ready to export.</figcaption></figure>
+<h2 id="singing-is-different">Singing is different</h2>
+<p>If the vocal has to sit over existing music, it must stay in key. Shift by a full octave (+12 or −12) or leave it at 0. Any other value moves the singer into a different key from the backing track, unless you shift the music by the same amount.</p>
+<h2 id="why-rvc-doesn-t-sound-like-a-chipmunk">Why RVC doesn't sound like a chipmunk</h2>
+<p>Speeding up a tape raises the pitch and also the resonances of the throat and mouth, called formants. That is the chipmunk effect. RVC changes only the pitch curve, and the target model supplies the resonances. If a result still sounds cartoonish, the shift is probably pushing the model above anything it heard in training.</p>
+<h2 id="fixing-common-problems">Fixing common problems</h2>
+<div class="scroll"><table><thead><tr><th>What you hear</th><th>Likely cause</th><th>Try</th></tr></thead><tbody>
+<tr><td>Thin or squeaky</td><td>Shift too high for the model</td><td>Come down 2 to 3 semitones</td></tr>
+<tr><td>Muffled or growly</td><td>Shift too low</td><td>Go up 2 to 3 semitones</td></tr>
+<tr><td>Sudden jumps of an octave</td><td>The pitch tracker misread the audio</td><td>Remove background noise, music and echo first</td></tr>
+<tr><td>Croaky ends of sentences</td><td>Vocal fry, which has no steady pitch</td><td>Re-record with a little more breath support</td></tr>
+<tr><td>Flat, robotic delivery</td><td>Often the source performance</td><td>Record it again with more expression</td></tr>
+</tbody></table></div>
+<h2 id="a-note-on-filter-radius">A note on "filter radius"</h2>
+<p>Some RVC tools show this setting. RVC's <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/Changelog_EN.md">changelog</a> describes it as median filtering for the older Harvest pitch method. If your tool uses RMVPE, changing it may do nothing.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://arxiv.org/abs/2306.15412">RMVPE paper</a>: the pitch extractor RVC recommends</li><li><a href="https://arxiv.org/abs/1802.06182">CREPE paper</a>: an earlier neural pitch tracker, with a clear explanation of the problem</li><li><a href="https://en.wikipedia.org/wiki/Voice_frequency">Voice frequency (Wikipedia)</a>: typical speaking ranges and their references</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/audio-quality-optimization.html">Audio Quality Optimization for Voice Conversion</a></li><li><a href="/blog/troubleshooting-voice-conversion.html">Troubleshooting Voice Conversion Issues: Complete Guide</a></li><li><a href="/blog/best-rvc-models-2024.html">How to Choose an RVC Voice Model (and Avoid Bad Ones)</a></li></ul></section>
+            </div>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -3,224 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Use ONNX Models for Voice Conversion | Momentum Guide</title>
-    <meta name="description" content="Complete tutorial on using ONNX models for RVC voice conversion. Learn model formats, compatibility, and step-by-step implementation guide.">
-    <meta name="keywords" content="ONNX models, voice conversion, RVC models, ONNX format, AI models, voice synthesis">
-    <meta name="author" content="Momentum Team">
+    <title>How to Use ONNX Models for Voice Conversion | Momentum</title>
+    <meta name="description" content="What an ONNX voice model is, how it differs from a .pth file, how to check one before using it, and what to do when it will not load.">
+    <meta name="keywords" content="ONNX voice model, RVC ONNX, convert pth to onnx, Netron, ONNX Runtime">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/how-to-use-onnx-models.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-
-    <!-- Open Graph -->
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
     <meta property="og:title" content="How to Use ONNX Models for Voice Conversion">
-    <meta property="og:description" content="Complete tutorial on using ONNX models for RVC voice conversion with step-by-step guide.">
+    <meta property="og:description" content="What an ONNX voice model is, how it differs from a .pth file, how to check one before using it, and what to do when it will not load.">
     <meta property="og:url" content="https://momentumrvc.app/blog/how-to-use-onnx-models.html">
     <meta property="og:site_name" content="Momentum">
     <meta property="og:image" content="https://momentumrvc.app/icon.png">
-    <meta property="article:published_time" content="2024-01-20T10:00:00Z">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Use ONNX Models for Voice Conversion">
-    <meta name="twitter:description" content="Complete tutorial on using ONNX models for RVC voice conversion with step-by-step guide.">
-    <meta name="twitter:image" content="https://momentumrvc.app/icon.png">
-
-    <!-- Structured Data -->
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        "name": "How to Use ONNX Models for Voice Conversion",
-        "description": "Complete tutorial on using ONNX models for RVC voice conversion",
-        "step": [
-            {
-                "@type": "HowToStep",
-                "name": "Download ONNX Model",
-                "text": "Find and download a compatible ONNX format voice model"
-            },
-            {
-                "@type": "HowToStep",
-                "name": "Load Model",
-                "text": "Import the ONNX model into your voice conversion software"
-            },
-            {
-                "@type": "HowToStep",
-                "name": "Process Audio",
-                "text": "Apply the model to your audio for voice conversion"
-            }
-        ],
-        "totalTime": "PT10M"
-    }
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Use ONNX Models for Voice Conversion", "description": "What an ONNX voice model is, how it differs from a .pth file, how to check one before using it, and what to do when it will not load.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/how-to-use-onnx-models.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; color: #0a0a0a; text-decoration: none; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        h3 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
-        p { margin-bottom: 20px; color: #525252; font-size: 16px; }
-        ul, ol { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; border-radius: 4px; }
-        code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; font-weight: 500; }
-        .cta:hover { background: #262626; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-
-    <div class="container">
-        <article>
-            <h1>How to Use ONNX Models for Voice Conversion</h1>
-            <div class="meta">
-                <time datetime="2024-01-20">Published on January 20, 2024</time> • 8 min read
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>How to Use ONNX Models for Voice Conversion</h1>
             </div>
-
-            <p>ONNX (Open Neural Network Exchange) is an open format for representing machine learning models. In voice conversion, ONNX models provide cross-platform compatibility and efficient performance. This guide will walk you through everything you need to know about using ONNX models for RVC voice conversion.</p>
-
-            <h2>What Makes ONNX Special?</h2>
-            <p>ONNX models offer several advantages for voice conversion:</p>
-            <ul>
-                <li><strong>Universal Compatibility:</strong> Works across different frameworks and platforms</li>
-                <li><strong>Optimized Performance:</strong> Efficient inference for faster processing</li>
-                <li><strong>Smaller File Sizes:</strong> Compressed models that are easier to distribute</li>
-                <li><strong>Hardware Acceleration:</strong> Support for GPU and specialized AI hardware</li>
-            </ul>
-
-            <h2>Getting ONNX Models</h2>
-            <p>There are several ways to obtain ONNX models for voice conversion:</p>
-
-            <h3>1. Pre-trained Models</h3>
-            <p>Many communities and developers share pre-trained ONNX models. Look for models that specify:</p>
-            <ul>
-                <li>Input/output specifications</li>
-                <li>Sample rate compatibility (typically 40kHz or 48kHz)</li>
-                <li>Model version and framework</li>
-                <li>Training data characteristics</li>
-            </ul>
-
-            <h3>2. Converting Models to ONNX</h3>
-            <p>If you have a PyTorch or TensorFlow model, you can convert it to ONNX format using built-in conversion tools. This process involves:</p>
-            <ol>
-                <li>Loading your trained model</li>
-                <li>Defining input shapes and specifications</li>
-                <li>Exporting to ONNX format</li>
-                <li>Validating the converted model</li>
-            </ol>
-
-            <h2>Using ONNX Models in Momentum</h2>
-
-            <div class="highlight">
-                <p><strong>Step-by-Step Guide:</strong> Follow these steps to use ONNX models with Momentum for voice conversion.</p>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60.7L4 37.0L8 70.5L12 26.0L16 76.2L20 22.8L24 72.8L28 17.6L32 67.6L36 33.7L40 57.5L44 49.1L48 51.0L52 48.8L56 62.2L60 27.2L64 69.3L68 28.7L72 83.0L76 19.2L80 74.0L84 27.0L88 59.9L92 48.7L96 51.0L100 48.9L104 60.2L108 26.8L112 69.6L116 19.5L120 88.6L124 21.0L128 75.7L132 16.4L136 71.4L140 32.2L144 59.7L148 48.7L152 51.0L156 49.2L160 51.1L164 48.6L168 56.2L172 40.0L176 64.2L180 29.5L184 63.4L188 27.9L192 66.3L196 29.4L200 69.5L204 35.7L208 63.9L212 36.7L216 56.7L220 48.9L224 50.9L228 49.0L232 54.8L236 37.0L240 66.3L244 35.1L248 65.2L252 25.1L256 77.8L260 25.9L264 75.9L268 23.7L272 67.2L276 21.7L280 69.3L284 28.0L288 68.7L292 39.9L296 56.2L300 48.8L304 51.2L308 44.0L312 64.3L316 32.7L320 71.8L324 31.7L328 74.4L332 31.1L336 72.0L340 32.3L344 63.6L348 45.5L352 51.0L356 49.0L360 51.0L364 39.2L368 69.4L372 32.5L376 73.9L380 19.7L384 85.9L388 19.9L392 80.4L396 23.3L400 82.9L404 26.1L408 74.9L412 23.8L416 62.4L420 41.8L424 50.9L428 48.6L432 55.3L436 39.9L440 70.6L444 31.0L448 68.3L452 28.8L456 83.7L460 21.7L464 90.2L468 16.7L472 92.8L476 20.3L480 79.0L484 23.0L488 86.3L492 9.1L496 82.2L500 27.6L504 86.2L508 23.5L512 75.5L516 25.6L520 66.3L524 35.9L528 55.0L532 48.7L536 51.2L540 43.2L544 62.2L548 28.7L552 81.1L556 28.8L560 76.9L564 15.9L568 81.0L572 22.8L576 69.5L580 39.3L584 51.3L588 49.2L592 51.0L596 49.1L600 55.5L604 39.4L608 67.8L612 29.4L616 74.7L620 31.2L624 71.2L628 34.7L632 56.7L636 49.0L640 51.0L644 49.2L648 50.9L652 48.7L656 56.2L660 37.4L664 75.0L668 31.0L672 80.8L676 29.3L680 72.3L684 23.8L688 69.9L692 30.4L696 57.5L700 48.8L704 51.4L708 42.1L712 63.8L716 31.2L720 78.1L724 19.2L728 76.4L732 17.0L736 78.7L740 20.5L744 75.6L748 33.4L752 62.5L756 40.8L760 51.1L764 48.8L768 51.1L772 42.6L776 62.3L780 38.4L784 69.0L788 24.8L792 70.9L796 32.3L800 75.5L804 22.4L808 73.6L812 28.4L816 77.4L820 23.7L824 68.8L828 34.0L832 62.9L836 43.9L840 51.1L844 48.7L848 51.4L852 48.8L856 63.4L860 27.1L864 76.9L868 10.3L872 82.2L876 12.8L880 93.0L884 19.5L888 82.1L892 30.9L896 62.6L900 48.8L904 51.3L908 48.7L912 51.3L916 44.2L920 64.2L924 33.7L928 66.2L932 24.2L936 73.5L940 31.6L944 74.1L948 20.9L952 75.2L956 27.3L960 64.2L964 30.1L968 64.2L972 44.4L976 51.1L980 49.0L984 51.3L988 44.7L992 60.3L996 39.7L1000 64.6L1004 34.8L1008 66.6L1012 33.9L1016 80.0L1020 27.3L1024 79.5L1028 23.5L1032 78.3L1036 22.6L1040 77.9L1044 23.9L1048 73.0L1052 17.9L1056 67.5L1060 33.5L1064 71.3L1068 30.2L1072 66.1L1076 38.9L1080 58.6L1084 45.8L1088 51.0L1092 48.8L1096 57.8L1100 36.2L1104 64.8L1108 30.6L1112 69.2L1116 30.3L1120 74.9L1124 35.5L1128 68.1L1132 34.0L1136 56.4L1140 49.0L1144 51.2L1148 48.7L1152 51.2L1156 49.1L1160 55.1L1164 40.8L1168 62.2L1172 31.3L1176 69.2L1180 29.4L1184 65.7L1188 37.6L1192 57.4L1196 49.1L1200 51.0"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#what-onnx-is">What ONNX is</a></li><li><a href="#why-apps-like-it">Why apps like it</a></li><li><a href="#getting-an-onnx-voice-model">Getting an ONNX voice model</a></li><li><a href="#check-a-file-in-two-minutes">Check a file in two minutes</a></li><li><a href="#converting-audio-in-momentum">Converting audio in Momentum</a></li><li><a href="#when-a-model-won-t-load">When a model won't load</a></li><li><a href="#when-it-loads-but-sounds-wrong">When it loads but sounds wrong</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>RVC voices are shared in two main formats, <code>.pth</code> and <code>.onnx</code>. <a href="/">Momentum</a> uses ONNX. This guide explains the difference and how to check a file before relying on it.</p>
+<h2 id="what-onnx-is">What ONNX is</h2>
+<p><a href="https://onnx.ai/">ONNX</a> (Open Neural Network Exchange) is an open format for describing a neural network. The file lists the operations to perform and the numbers to use. Any compatible program can run it, whichever framework it was trained in.</p>
+<div class="scroll"><table><thead><tr><th></th><th><code>.pth</code></th><th><code>.onnx</code></th></tr></thead><tbody>
+<tr><td>Made for</td><td>Training and research in PyTorch</td><td>Running a finished model in an app</td></tr>
+<tr><td>Contains</td><td>Weights. The network's code must come from elsewhere</td><td>The network's structure and its weights</td></tr>
+<tr><td>Needs Python</td><td>Usually</td><td>No</td></tr>
+<tr><td>Can be trained further</td><td>Yes, from a full checkpoint</td><td>Not in practice</td></tr>
+<tr><td>Risk when opening</td><td><a href="https://docs.python.org/3/library/pickle.html">Can run hidden code</a></td><td>Lower, but still use sources you trust</td></tr>
+</tbody></table></div>
+<h2 id="why-apps-like-it">Why apps like it</h2>
+<ul>
+<li><strong>Simple installs.</strong> You don't need Python, PyTorch or matching driver versions.</li>
+<li><strong>The same file everywhere.</strong> It works on Windows, macOS and Linux.</li>
+<li><strong>Hardware choice.</strong> ONNX Runtime has <a href="https://onnxruntime.ai/docs/execution-providers/">back ends</a> for NVIDIA, AMD, Intel, Apple and others. An app has to include the ones it wants, so check what yours supports.</li>
+</ul>
+<h2 id="getting-an-onnx-voice-model">Getting an ONNX voice model</h2>
+<h3>Use one that is already exported</h3>
+<p>Momentum 1.1.0 includes a default repository of experimental ONNX models. If you look elsewhere, read <a href="/blog/best-rvc-models-2024.html">how to choose a voice model</a> first.</p>
+<h3>Export your own</h3>
+<p>If you trained a voice, export it from the small finished <code>.pth</code> in the <code>weights</code> folder, not from the much larger <code>G_</code> and <code>D_</code> checkpoints. The RVC WebUI <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/Changelog_EN.md">added an ONNX export tab in June 2023</a>. The project changes often, so check that your copy still has it. <a href="https://github.com/w-okada/voice-changer/blob/master/tutorials/tutorial_rvc_en_latest.md">VC Client</a> also has an "export to onnx" button for RVC models.</p>
+<h2 id="check-a-file-in-two-minutes">Check a file in two minutes</h2>
+<ol>
+<li>Open <a href="https://netron.app/">Netron</a> and drop the file in. It draws the network without running it.</li>
+<li>Click the first node to see the inputs. An RVC voice model takes content features, pitch and a speaker number. If you see text or image inputs, it's a different kind of model.</li>
+<li>Look at the size of the content features: 256 means RVC version 1, and 768 means version 2.</li>
+<li>If Netron can't open the file, the download is probably damaged.</li>
+</ol>
+<h2 id="converting-audio-in-momentum">Converting audio in Momentum</h2>
+<figure><img src="/images/momentum-app.png" alt="Momentum's main window: a Model menu, Record and Import Audio on the left, and a Pitch Shift slider, Convert Voice button and Output list on the right" width="1100" height="733" loading="lazy"><figcaption>Momentum's main window before a model is selected.</figcaption></figure>
+<ol>
+<li>Choose the voice in the <strong>Model</strong> menu.</li>
+<li>Press <strong>Record</strong>, or use <strong>Import Audio</strong> to load a file.</li>
+<li>Set <strong>Pitch Shift</strong>. Leave it at 0 if the two voices are similar.</li>
+<li>Press <strong>Convert Voice</strong>.</li>
+<li>Listen in the <strong>Output</strong> list, then <strong>Export</strong> the version you like.</li>
+</ol>
+<h2 id="when-a-model-won-t-load">When a model won't load</h2>
+<ul>
+<li><strong>It isn't a voice model.</strong> Content encoders and pitch extractors are also shared as <code>.onnx</code> files. They're helper parts and can't be used as a voice.</li>
+<li><strong>It was renamed.</strong> Changing <code>.pth</code> to <code>.onnx</code> doesn't convert the file.</li>
+<li><strong>It's incomplete.</strong> Compare the file size with the one on the download page.</li>
+<li><strong>It was exported differently.</strong> Tools can name or order the inputs in their own way. Try a file from the default repository. If that works, the export is the problem.</li>
+</ul>
+<h2 id="when-it-loads-but-sounds-wrong">When it loads but sounds wrong</h2>
+<p>Try the same recording with another model. If both sound bad, the recording is the likely cause, so see <a href="/blog/audio-quality-optimization.html">audio quality</a>. If only one does, adjust the <a href="/blog/pitch-control-guide.html">pitch</a> first, then consider a different model.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://onnx.ai/">ONNX</a>: what the format is and who maintains it</li><li><a href="https://onnxruntime.ai/docs/execution-providers/">ONNX Runtime execution providers</a>: the hardware it can run on</li><li><a href="https://netron.app/">Netron</a>: a free viewer for looking inside a model</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/pitch-control-guide.html">Pitch Control in Voice Conversion: Find the Right Setting</a></li><li><a href="/blog/audio-quality-optimization.html">Audio Quality Optimization for Voice Conversion</a></li><li><a href="/blog/troubleshooting-voice-conversion.html">Troubleshooting Voice Conversion Issues: Complete Guide</a></li></ul></section>
             </div>
-
-            <h3>Step 1: Prepare Your Model</h3>
-            <p>Ensure your ONNX model file has the <code>.onnx</code> extension and is properly formatted. Check that:</p>
-            <ul>
-                <li>The file isn't corrupted (try opening with an ONNX viewer)</li>
-                <li>Model metadata is present and accurate</li>
-                <li>File size is reasonable (typically 50-200MB for voice models)</li>
-            </ul>
-
-            <h3>Step 2: Load the Model</h3>
-            <p>In Momentum, loading an ONNX model is straightforward:</p>
-            <ol>
-                <li>Open Momentum application</li>
-                <li>Navigate to the model selection interface</li>
-                <li>Click "Load Model" or drag-and-drop your ONNX file</li>
-                <li>Wait for model validation and initialization</li>
-            </ol>
-
-            <h3>Step 3: Configure Settings</h3>
-            <p>Optimize your voice conversion by adjusting key parameters:</p>
-            <ul>
-                <li><strong>Pitch:</strong> Adjust to match target voice characteristics</li>
-                <li><strong>Index Rate:</strong> Controls feature retrieval strength (0.0 to 1.0)</li>
-                <li><strong>Filter Radius:</strong> Smooths pitch changes for natural sound</li>
-                <li><strong>Volume Envelope:</strong> Preserves original volume dynamics</li>
-            </ul>
-
-            <h3>Step 4: Process Your Audio</h3>
-            <p>With your model loaded and configured:</p>
-            <ol>
-                <li>Import your audio file or record in real-time</li>
-                <li>Select the loaded ONNX model</li>
-                <li>Apply voice conversion</li>
-                <li>Preview and adjust settings as needed</li>
-                <li>Export your converted audio</li>
-            </ol>
-
-            <h2>Troubleshooting Common Issues</h2>
-
-            <h3>Model Won't Load</h3>
-            <p>If your ONNX model fails to load, try these solutions:</p>
-            <ul>
-                <li>Verify file integrity (re-download if necessary)</li>
-                <li>Check ONNX version compatibility</li>
-                <li>Ensure sufficient system memory</li>
-                <li>Update to the latest version of Momentum</li>
-            </ul>
-
-            <h3>Poor Output Quality</h3>
-            <p>For suboptimal results:</p>
-            <ul>
-                <li>Adjust pitch settings incrementally</li>
-                <li>Try different index rate values</li>
-                <li>Use higher quality input audio</li>
-                <li>Experiment with filter radius settings</li>
-            </ul>
-
-            <h2>Best Practices</h2>
-            <p>To get the most out of ONNX models in voice conversion:</p>
-
-            <div class="highlight">
-                <ul>
-                    <li>Start with well-reviewed, community-vetted models</li>
-                    <li>Keep models organized in dedicated folders</li>
-                    <li>Document model sources and parameters</li>
-                    <li>Test with short audio clips before processing long files</li>
-                    <li>Back up models that produce good results</li>
-                </ul>
-            </div>
-
-            <h2>Performance Optimization</h2>
-            <p>Maximize performance when working with ONNX models:</p>
-            <ul>
-                <li>Use GPU acceleration when available</li>
-                <li>Close unnecessary applications to free up resources</li>
-                <li>Process audio in batches for efficiency</li>
-                <li>Consider model quantization for faster inference</li>
-            </ul>
-
-            <p>ONNX models have made voice conversion more accessible and efficient. With <a href="/">Momentum's native ONNX support</a>, you can leverage these powerful models for high-quality voice transformations.</p>
-
-            <a href="/" class="cta">Download Momentum - Try ONNX Models Today</a>
-
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p style="margin-top: 16px;">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

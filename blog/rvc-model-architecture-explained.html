@@ -3,105 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RVC Model Architecture Explained: Technical Breakdown | Momentum</title>
-    <meta name="description" content="Technical deep-dive into RVC model architecture. Understand encoders, decoders, retrieval mechanisms, and how components work together for voice conversion.">
-    <meta name="keywords" content="RVC architecture, voice model structure, RVC technical, neural voice architecture, encoder decoder">
-    <meta name="author" content="Momentum Team">
+    <title>RVC Model Architecture Explained, Part by Part | Momentum</title>
+    <meta name="description" content="What is inside an RVC voice model, based on the project source code: content encoder, retrieval index, pitch, flow and generator.">
+    <meta name="keywords" content="RVC architecture, RVC model explained, HuBERT, ContentVec, VITS, retrieval index">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/rvc-model-architecture-explained.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="RVC Model Architecture Explained">
+    <meta property="og:title" content="RVC Model Architecture Explained, Part by Part">
+    <meta property="og:description" content="What is inside an RVC voice model, based on the project source code: content encoder, retrieval index, pitch, flow and generator.">
     <meta property="og:url" content="https://momentumrvc.app/blog/rvc-model-architecture-explained.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:site_name" content="Momentum">
+    <meta property="og:image" content="https://momentumrvc.app/icon.png">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"RVC Model Architecture Explained","datePublished":"2024-03-25T10:00:00Z"}
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "RVC Model Architecture Explained, Part by Part", "description": "What is inside an RVC voice model, based on the project source code: content encoder, retrieval index, pitch, flow and generator.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/rvc-model-architecture-explained.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; text-decoration: none; color: #0a0a0a; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        p { margin-bottom: 20px; color: #525252; }
-        ul { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-    <div class="container">
-        <article>
-            <h1>RVC Model Architecture Explained: Technical Breakdown</h1>
-            <div class="meta"><time datetime="2024-03-25">March 25, 2024</time> • 10 min read</div>
-            <p>RVC (Retrieval-based Voice Conversion) represents a sophisticated approach to voice transformation. This technical breakdown explores the architecture, components, and mechanisms that enable high-quality voice conversion.</p>
-            <h2>Core Architecture Components</h2>
-            <p>RVC models consist of several interconnected neural network components:</p>
-            <ul>
-                <li><strong>Content Encoder:</strong> Extracts linguistic content</li>
-                <li><strong>Speaker Encoder:</strong> Captures voice identity</li>
-                <li><strong>Retrieval Module:</strong> Matches features from training data</li>
-                <li><strong>Generator/Decoder:</strong> Synthesizes target voice</li>
-                <li><strong>Vocoder:</strong> Converts features to audio waveform</li>
-            </ul>
-            <h2>Content Encoder</h2>
-            <p>The content encoder's job is separating "what is said" from "who says it." This component typically uses:</p>
-            <ul>
-                <li>Convolutional layers for local feature extraction</li>
-                <li>Recurrent or transformer layers for temporal modeling</li>
-                <li>Bottleneck design to remove speaker information</li>
-            </ul>
-            <h2>Speaker Encoder</h2>
-            <p>Speaker encoding captures the unique characteristics that define a voice's identity, including timbre, pitch patterns, and speaking style. This embedding represents voice in a compact, continuous space.</p>
-            <div class="highlight">
-                <p><strong>Key Innovation:</strong> Separating content and speaker information enables flexible voice conversion where any content can be rendered in any voice.</p>
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>RVC Model Architecture Explained, Part by Part</h1>
             </div>
-            <h2>Retrieval Mechanism</h2>
-            <p>The "retrieval" in RVC refers to matching features from training data. This mechanism improves quality by:</p>
-            <ul>
-                <li>Finding similar acoustic patterns in training set</li>
-                <li>Using retrieved features to guide generation</li>
-                <li>Enabling better quality with less overfitting</li>
-                <li>Improving generalization to new voices</li>
-            </ul>
-            <h2>Generator Architecture</h2>
-            <p>The generator combines content and speaker information to produce target voice features. Modern implementations use attention mechanisms to align content and speaker embeddings effectively.</p>
-            <h2>Vocoder Component</h2>
-            <p>The vocoder converts mel-spectrograms or other acoustic features into final audio waveforms. Popular vocoders include HiFi-GAN and WaveGlow, chosen for quality and speed.</p>
-            <h2>Training Objectives</h2>
-            <p>RVC models optimize multiple loss functions:</p>
-            <ul>
-                <li><strong>Reconstruction Loss:</strong> Ensures output matches target</li>
-                <li><strong>Adversarial Loss:</strong> Improves naturalness</li>
-                <li><strong>Content Preservation:</strong> Maintains linguistic information</li>
-                <li><strong>Feature Matching:</strong> Aligns intermediate representations</li>
-            </ul>
-            <h2>ONNX Conversion</h2>
-            <p>Converting trained RVC models to ONNX format involves graph optimization, operator conversion, and validation. This enables deployment in applications like <a href="/">Momentum</a> with optimized inference.</p>
-            <a href="/" class="cta">Use RVC Models with Momentum</a>
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p>&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 59.0L4 26.6L8 70.8L12 27.5L16 79.8L20 17.3L24 83.9L28 14.6L32 69.1L36 35.1L40 57.0L44 49.2L48 51.2L52 42.1L56 61.6L60 32.7L64 72.4L68 26.1L72 75.5L76 32.5L80 80.4L84 20.4L88 75.1L92 28.9L96 68.1L100 32.9L104 63.6L108 42.2L112 51.1L116 49.1L120 51.2L124 43.6L128 60.8L132 33.8L136 72.4L140 26.7L144 72.5L148 24.6L152 71.4L156 18.2L160 74.1L164 20.4L168 79.5L172 13.2L176 78.8L180 20.5L184 74.6L188 19.1L192 84.1L196 25.2L200 86.5L204 22.1L208 79.0L212 23.2L216 76.4L220 27.4L224 62.6L228 31.5L232 60.9L236 44.4L240 51.0L244 48.8L248 51.2L252 49.1L256 54.2L260 42.9L264 62.4L268 38.7L272 61.2L276 34.5L280 69.2L284 29.8L288 65.4L292 35.8L296 71.2L300 28.2L304 64.4L308 31.2L312 71.3L316 33.0L320 71.7L324 29.5L328 66.5L332 37.5L336 65.0L340 36.1L344 58.4L348 44.4L352 54.8L356 49.2L360 51.0L364 48.8L368 55.8L372 41.9L376 64.9L380 31.8L384 63.0L388 27.1L392 65.2L396 32.3L400 68.9L404 37.4L408 62.9L412 39.4L416 56.3L420 49.1L424 50.9L428 48.8L432 51.3L436 49.1L440 55.4L444 37.5L448 69.3L452 36.4L456 66.3L460 28.8L464 68.0L468 40.0L472 55.4L476 49.0L480 51.1L484 48.8L488 50.9L492 48.8L496 55.6L500 41.0L504 62.8L508 33.6L512 66.1L516 26.2L520 74.8L524 27.3L528 70.4L532 30.2L536 69.2L540 37.1L544 54.7L548 49.2L552 51.0L556 49.2L560 59.0L564 35.5L568 73.9L572 17.8L576 79.9L580 13.8L584 84.0L588 26.1L592 76.8L596 25.8L600 58.7L604 48.7L608 51.3L612 49.1L616 50.9L620 43.9L624 62.3L628 27.9L632 73.3L636 28.6L640 87.0L644 20.2L648 82.3L652 27.0L656 85.1L660 27.0L664 81.2L668 30.5L672 61.4L676 43.5L680 51.3L684 49.0L688 51.3L692 49.1L696 51.0L700 43.5L704 61.7L708 31.6L712 67.2L716 22.4L720 71.6L724 16.8L728 85.0L732 12.6L736 80.9L740 20.0L744 90.8L748 13.5L752 81.5L756 9.6L760 87.4L764 6.3L768 90.0L772 19.5L776 84.1L780 25.1L784 83.1L788 21.1L792 71.2L796 32.7L800 72.5L804 33.7L808 58.9L812 44.8L816 50.9L820 48.7L824 50.9L828 49.0L832 50.9L836 47.2L840 55.4L844 43.2L848 63.2L852 37.0L856 62.0L860 33.0L864 62.5L868 35.3L872 69.8L876 32.4L880 67.8L884 32.6L888 65.2L892 32.0L896 66.5L900 37.2L904 62.5L908 34.8L912 64.6L916 37.8L920 63.1L924 40.6L928 56.1L932 46.1L936 51.1L940 48.8L944 51.3L948 45.7L952 59.4L956 36.9L960 65.0L964 37.5L968 69.8L972 32.2L976 70.6L980 35.5L984 60.6L988 38.3L992 60.1L996 46.6L1000 51.1L1004 49.0L1008 51.0L1012 43.1L1016 60.7L1020 29.6L1024 71.7L1028 28.1L1032 66.7L1036 29.9L1040 62.4L1044 42.3L1048 51.2L1052 48.8L1056 50.8L1060 48.7L1064 53.5L1068 39.4L1072 59.4L1076 34.1L1080 61.7L1084 32.9L1088 70.0L1092 37.4L1096 61.4L1100 38.0L1104 64.0L1108 42.3L1112 53.4L1116 48.9L1120 50.8L1124 49.1L1128 50.9L1132 48.9L1136 56.8L1140 36.6L1144 70.9L1148 28.4L1152 71.2L1156 28.7L1160 65.3L1164 25.2L1168 62.5L1172 40.4L1176 57.0L1180 49.0L1184 51.2L1188 48.7L1192 50.8L1196 48.8L1200 55.1"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#1-content-encoder-what-is-being-said">1. Content encoder: what is being said</a></li><li><a href="#2-retrieval-the-r-in-rvc">2. Retrieval: the "R" in RVC</a></li><li><a href="#3-pitch-how-high-or-low">3. Pitch: how high or low</a></li><li><a href="#4-the-voice-model-itself">4. The voice model itself</a></li><li><a href="#5-parts-used-only-in-training">5. Parts used only in training</a></li><li><a href="#version-1-and-version-2">Version 1 and version 2</a></li><li><a href="#three-common-mix-ups">Three common mix-ups</a></li><li><a href="#what-this-means-for-onnx-files">What this means for ONNX files</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>Descriptions of RVC often list generic parts such as a "speaker encoder" and a "vocoder". The <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/infer/module/models.py">actual source code</a> is more specific, and in places different. This walkthrough follows the code, with class names so you can look them up.</p>
+<figure><svg viewBox="0 0 640 470" role="img" aria-label="Diagram of RVC conversion. Your recording goes to a content encoder and a pitch extractor. The content features pass through a retrieval step. Both then feed the voice model, which outputs new audio." font-family="-apple-system, Segoe UI, Roboto, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a0a0a"/></marker></defs><rect x="190" y="10" width="260" height="62" rx="8" fill="#f5f5f5" stroke="#0a0a0a"/><text x="320.0" y="37" text-anchor="middle" font-size="17" font-weight="600" fill="#0a0a0a">Your recording</text><text x="320.0" y="58" text-anchor="middle" font-size="14" fill="#525252">speech or singing</text><line x1="260" y1="72" x2="170" y2="108" stroke="#0a0a0a" stroke-width="1.5" marker-end="url(#a)"/><line x1="380" y1="72" x2="470" y2="108" stroke="#0a0a0a" stroke-width="1.5" marker-end="url(#a)"/><rect x="30" y="110" width="270" height="62" rx="8" fill="#fff" stroke="#0a0a0a"/><text x="165.0" y="137" text-anchor="middle" font-size="17" font-weight="600" fill="#0a0a0a">Content encoder</text><text x="165.0" y="158" text-anchor="middle" font-size="14" fill="#525252">what is being said</text><rect x="340" y="110" width="270" height="62" rx="8" fill="#fff" stroke="#0a0a0a"/><text x="475.0" y="137" text-anchor="middle" font-size="17" font-weight="600" fill="#0a0a0a">Pitch extractor</text><text x="475.0" y="158" text-anchor="middle" font-size="14" fill="#525252">how high or low, moment to moment</text><line x1="165" y1="172" x2="165" y2="208" stroke="#0a0a0a" stroke-width="1.5" marker-end="url(#a)"/><rect x="30" y="210" width="270" height="62" rx="8" fill="#fff" stroke="#0a0a0a"/><text x="165.0" y="237" text-anchor="middle" font-size="17" font-weight="600" fill="#0a0a0a">Retrieval</text><text x="165.0" y="258" text-anchor="middle" font-size="14" fill="#525252">nearest features from the index</text><line x1="165" y1="272" x2="260" y2="308" stroke="#0a0a0a" stroke-width="1.5" marker-end="url(#a)"/><line x1="475" y1="172" x2="385" y2="308" stroke="#0a0a0a" stroke-width="1.5" marker-end="url(#a)"/><rect x="170" y="310" width="300" height="62" rx="8" fill="#fff" stroke="#0a0a0a"/><text x="320.0" y="337" text-anchor="middle" font-size="17" font-weight="600" fill="#0a0a0a">Voice model</text><text x="320.0" y="358" text-anchor="middle" font-size="14" fill="#525252">rebuilds sound in the target voice</text><line x1="320" y1="372" x2="320" y2="403" stroke="#0a0a0a" stroke-width="1.5" marker-end="url(#a)"/><rect x="190" y="405" width="260" height="62" rx="8" fill="#f5f5f5" stroke="#0a0a0a"/><text x="320.0" y="432" text-anchor="middle" font-size="17" font-weight="600" fill="#0a0a0a">Converted audio</text><text x="320.0" y="453" text-anchor="middle" font-size="14" fill="#525252">same words, new voice</text></svg><figcaption>How a recording moves through RVC. The retrieval step is what gives the method its name.</figcaption></figure>
+<h2 id="1-content-encoder-what-is-being-said">1. Content encoder: what is being said</h2>
+<p>Audio is resampled to 16 kHz and passed through a model from the <a href="https://arxiv.org/abs/2106.07447">HuBERT</a> family. HuBERT learned from large amounts of unlabelled speech, and its output describes speech sounds rather than spelled words. <a href="https://arxiv.org/abs/2204.09224">ContentVec</a> is a later variant trained to remove information about who is speaking.</p>
+<p>This part is shared. It isn't retrained for each voice.</p>
+<h2 id="2-retrieval-the-r-in-rvc">2. Retrieval: the "R" in RVC</h2>
+<p>Even a good content encoder lets some of your own voice through. RVC calls this tone leakage. To reduce it, the training step saves the features of the target voice in an index, built with a fast search library called <a href="https://github.com/facebookresearch/faiss">Faiss</a>. During conversion, RVC looks up the stored features closest to yours and blends them in.</p>
+<p>The <strong>index rate</strong> sets the blend: 0 uses only your features, and 1 uses only retrieved ones. The project's <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/faq_en.md">FAQ</a> notes that a high rate can reduce quality if the training audio was worse than your recording.</p>
+<h2 id="3-pitch-how-high-or-low">3. Pitch: how high or low</h2>
+<p>A separate algorithm measures the pitch of the recording over time. RVC's current choice is <a href="https://arxiv.org/abs/2306.15412">RMVPE</a>. The pitch curve is used twice: in 256 coarse steps by the text encoder, and as a precise curve by the generator. A pitch shift simply moves this curve before it reaches the model.</p>
+<h2 id="4-the-voice-model-itself">4. The voice model itself</h2>
+<p>This is the file you download or train. Its main class is <code>SynthesizerTrnMs768NSFsid</code>, or the <code>256</code> version for older models, and it contains:</p>
+<ul>
+<li><strong><code>TextEncoder</code>.</strong> The name comes from VITS, which read text. Here it reads content features and pitch.</li>
+<li><strong><code>ResidualCouplingBlock</code>.</strong> A normalizing flow that turns the encoder's output into the hidden representation the generator expects.</li>
+<li><strong><code>GeneratorNSF</code>.</strong> A HiFi-GAN style generator that also receives a tone built from the pitch curve. It outputs the waveform directly.</li>
+<li><strong><code>emb_g</code>.</strong> A small table of learned speaker vectors.</li>
+</ul>
+<h2 id="5-parts-used-only-in-training">5. Parts used only in training</h2>
+<p>The <code>PosteriorEncoder</code> looks at real recordings of the target voice, and the discriminators try to tell real audio from generated audio. Neither is needed to convert a file, which is why a shared model is far smaller than a training checkpoint.</p>
+<h2 id="version-1-and-version-2">Version 1 and version 2</h2>
+<div class="scroll"><table><thead><tr><th></th><th>v1</th><th>v2</th></tr></thead><tbody>
+<tr><td>Content features per frame</td><td>256</td><td>768</td></tr>
+<tr><td>Class name contains</td><td><code>Ms256</code></td><td><code>Ms768</code></td></tr>
+<tr><td>Interchangeable?</td><td colspan="2">No. The input layer has a different size, so software must know which one it is loading.</td></tr>
+</tbody></table></div>
+<h2 id="three-common-mix-ups">Three common mix-ups</h2>
+<ul>
+<li><strong>"RVC has a speaker encoder."</strong> It has a lookup table. A true encoder could copy a voice from one short clip, while RVC has to be trained on each voice.</li>
+<li><strong>"RVC makes a spectrogram, then a vocoder makes audio."</strong> The generator goes straight from hidden features to sound.</li>
+<li><strong>"You need the same sentences from both speakers."</strong> You only need recordings of the target voice.</li>
+</ul>
+<h2 id="what-this-means-for-onnx-files">What this means for ONNX files</h2>
+<p>An exported <code>.onnx</code> voice model normally holds the network from section 4. The content encoder, pitch extractor and index are separate pieces that the app has to supply. That is why two apps can give different results from the same model file. See <a href="/blog/how-to-use-onnx-models.html">how to use ONNX models</a> for the practical side.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/infer/module/models.py">RVC source: models.py</a>: the network classes named in this article</li><li><a href="https://arxiv.org/abs/2106.06103">VITS paper</a>: the text-to-speech design RVC builds on</li><li><a href="https://arxiv.org/abs/2204.09224">ContentVec paper</a>: how speaker identity is stripped from speech features</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/deep-learning-voice-models.html">The Research Behind AI Voice Conversion: Five Papers Explained</a></li><li><a href="/blog/pitch-shifting-vs-voice-conversion.html">Pitch Shifting vs. Voice Conversion Explained</a></li><li><a href="/blog/rvc-vs-svc-comparison.html">RVC vs. SVC: Understanding the Differences</a></li></ul></section>
+            </div>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

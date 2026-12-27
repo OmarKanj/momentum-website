@@ -6,141 +6,94 @@
     <title>Integrating RVC with OBS for Live Streaming | Momentum</title>
     <meta name="description" content="A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.">
     <meta name="keywords" content="RVC OBS setup, live streaming AI, virtual audio cable, OBS voice filter">
-    <meta name="author" content="Momentum Team">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/integrating-rvc-with-obs.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-
-    <!-- Open Graph -->
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Integrating RVC with OBS for Live Streaming">
     <meta property="og:description" content="A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.">
     <meta property="og:url" content="https://momentumrvc.app/blog/integrating-rvc-with-obs.html">
     <meta property="og:site_name" content="Momentum">
     <meta property="og:image" content="https://momentumrvc.app/icon.png">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Integrating RVC with OBS for Live Streaming">
-    <meta name="twitter:description" content="A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.">
-    <meta name="twitter:image" content="https://momentumrvc.app/icon.png">
-
-    <!-- Structured Data -->
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Integrating RVC with OBS for Live Streaming",
-        "description": "A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.",
-        "datePublished": "2026-02-03T10:00:00Z",
-        "author": {
-            "@type": "Organization",
-            "name": "Momentum Team"
-        }
-    }
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Integrating RVC with OBS for Live Streaming", "description": "A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.", "datePublished": "2026-03-14", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/integrating-rvc-with-obs.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; color: #0a0a0a; text-decoration: none; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        h3 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
-        p { margin-bottom: 20px; color: #525252; font-size: 16px; }
-        ul, ol { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; border-radius: 4px; }
-        code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; font-weight: 500; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-
-    <div class="container">
-        <article>
-            <h1>Integrating RVC with OBS for Live Streaming</h1>
-            <div class="meta">
-                <time datetime="2026-02-03">Published on February 03, 2026</time> • 9 min read
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>Integrating RVC with OBS for Live Streaming</h1>
             </div>
-
-            
-            <p>For live streamers using OBS Studio, the addition of Retrieval-based Voice Conversion (RVC) opens up a world of creative possibilities—from character-based roleplay to interactive audience rewards. However, getting low-latency, high-quality audio routed through the complex pipes of a streaming setup requires precision. This guide provides a comprehensive technical walkthrough for integrating RVC with OBS, ensuring a professional broadcast with minimal delay.</p>
-            
-            <h2>The Architecture of Live Voice Conversion</h2>
-            <p>A standard OBS setup captures audio directly from your microphone. To add RVC, we must "intercept" that audio, process it through the AI, and then hand it back to OBS. This is achieved through virtual audio routing, which creates a digital "patch cable" between your RVC software and your streaming software.</p>
-
-            <h2>Step 1: Installing the Virtual Infrastructure</h2>
-            <p>Before touching OBS, you need a way to route audio between applications. The industry standard is VB-Audio's Virtual Cable or the Hi-Fi Cable driver.</p>
-            <div class="highlight">
-                <h3>Pre-requisites:</h3>
-                <ul>
-                    <li><strong>Virtual Cable:</strong> Download and install "VB-CABLE Virtual Audio Device."</li>
-                    <li><strong>RVC Software:</strong> Ensure you have a real-time capable RVC client (like W-Okada's Voice Changer or a similar implementation).</li>
-                    <li><strong>OBS Studio:</strong> Ensure you are running the latest version for optimal audio device support.</li>
-                </ul>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 53.9L4 43.4L8 56.3L12 39.5L16 62.3L20 35.1L24 60.2L28 37.4L32 62.6L36 33.5L40 66.9L44 38.3L48 63.1L52 32.6L56 66.7L60 30.5L64 69.5L68 34.2L72 65.5L76 37.0L80 62.6L84 38.6L88 60.3L92 38.0L96 57.9L100 42.9L104 53.1L108 48.8L112 51.0L116 41.9L120 66.1L124 26.5L128 73.7L132 30.1L136 70.0L140 29.8L144 69.5L148 25.5L152 66.1L156 43.6L160 51.4L164 49.1L168 50.8L172 40.9L176 62.1L180 32.6L184 77.8L188 26.7L192 73.1L196 16.5L200 76.6L204 16.6L208 73.5L212 35.0L216 66.2L220 41.4L224 51.2L228 48.6L232 51.3L236 48.8L240 51.0L244 39.5L248 73.0L252 20.9L256 81.0L260 19.1L264 82.1L268 26.6L272 72.4L276 21.8L280 66.3L284 37.9L288 51.3L292 49.0L296 58.9L300 38.9L304 69.8L308 30.7L312 72.9L316 21.8L320 66.7L324 29.8L328 63.4L332 36.0L336 56.5L340 48.8L344 51.0L348 48.9L352 55.2L356 40.0L360 69.0L364 36.1L368 75.0L372 24.5L376 72.4L380 29.7L384 67.3L388 30.0L392 67.5L396 35.8L400 57.2L404 49.1L408 51.1L412 49.1L416 51.2L420 47.1L424 55.1L428 40.3L432 60.1L436 36.6L440 65.2L444 37.4L448 62.7L452 37.3L456 66.8L460 34.4L464 69.3L468 31.1L472 66.9L476 35.4L480 68.1L484 33.7L488 64.4L492 40.1L496 61.9L500 43.9L504 55.0L508 47.0L512 51.2L516 48.7L520 56.4L524 37.2L528 69.9L532 32.8L536 73.8L540 21.0L544 77.3L548 27.6L552 71.7L556 22.5L560 87.2L564 24.8L568 78.5L572 9.4L576 92.2L580 19.0L584 78.6L588 11.1L592 83.0L596 16.2L600 74.2L604 20.4L608 73.0L612 34.8L616 61.2L620 38.4L624 57.6L628 48.9L632 50.9L636 48.7L640 51.2L644 49.2L648 57.4L652 37.4L656 65.0L660 29.3L664 67.8L668 30.6L672 64.5L676 33.3L680 63.8L684 38.3L688 55.2L692 49.0L696 51.0L700 48.7L704 51.1L708 44.5L712 60.7L716 28.8L720 66.9L724 23.3L728 80.9L732 29.7L736 69.9L740 33.3L744 66.4L748 35.4L752 66.1L756 45.0L760 51.4L764 48.7L768 51.4L772 49.1L776 56.3L780 31.8L784 66.3L788 33.4L792 67.9L796 23.1L800 71.7L804 29.2L808 68.0L812 36.3L816 57.0L820 48.7L824 51.1L828 48.9L832 56.9L836 37.2L840 63.7L844 35.0L848 71.4L852 29.4L856 75.5L860 28.7L864 65.7L868 39.6L872 57.6L876 49.2L880 50.8L884 48.7L888 51.3L892 44.8L896 60.6L900 31.0L904 72.2L908 32.5L912 77.5L916 22.6L920 81.7L924 20.2L928 70.5L932 30.0L936 63.1L940 41.1L944 51.2L948 49.0L952 50.8L956 44.7L960 58.1L964 36.6L968 67.8L972 28.3L976 72.3L980 26.6L984 72.7L988 23.0L992 69.3L996 22.6L1000 71.7L1004 23.6L1008 78.1L1012 28.0L1016 75.1L1020 30.2L1024 69.4L1028 33.6L1032 70.6L1036 33.4L1040 57.9L1044 43.6L1048 50.9L1052 49.2L1056 51.0L1060 42.8L1064 64.8L1068 34.7L1072 66.4L1076 21.2L1080 68.8L1084 19.8L1088 76.2L1092 25.5L1096 82.9L1100 15.7L1104 88.6L1108 5.1L1112 81.2L1116 6.0L1120 86.0L1124 9.6L1128 84.3L1132 23.7L1136 78.9L1140 16.0L1144 72.8L1148 31.6L1152 69.4L1156 31.6L1160 61.0L1164 44.6L1168 51.3L1172 49.2L1176 51.0L1180 44.4L1184 59.5L1188 36.3L1192 69.3L1196 28.9L1200 72.6"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-03-14">March 14, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#the-architecture-of-live-voice-conversion">The Architecture of Live Voice Conversion</a></li><li><a href="#step-1-installing-the-virtual-infrastructure">Step 1: Installing the Virtual Infrastructure</a></li><li><a href="#step-2-routing-the-audio-path">Step 2: Routing the Audio Path</a></li><li><a href="#step-3-minimizing-latency-with-asio">Step 3: Minimizing Latency with ASIO</a></li><li><a href="#step-4-monitoring-your-performance">Step 4: Monitoring Your Performance</a></li><li><a href="#step-5-enhancing-with-vst-plugins">Step 5: Enhancing with VST Plugins</a></li><li><a href="#step-6-stream-deck-integration-and-hotkeys">Step 6: Stream Deck Integration and Hotkeys</a></li><li><a href="#conclusion">Conclusion</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>For live streamers using OBS Studio, the addition of Retrieval-based Voice Conversion (RVC) opens up a world of creative possibilities—from character-based roleplay to interactive audience rewards. However, getting low-latency, high-quality audio routed through the complex pipes of a streaming setup requires precision. This guide walks through connecting a real-time RVC client to OBS and keeping the delay manageable. Momentum converts recorded files and is not a live voice changer, so you will need a separate real-time client.</p>
+<h2 id="the-architecture-of-live-voice-conversion">The Architecture of Live Voice Conversion</h2>
+<p>A standard OBS setup captures audio directly from your microphone. To add RVC, we must "intercept" that audio, process it through the AI, and then hand it back to OBS. This is achieved through virtual audio routing, which creates a digital "patch cable" between your RVC software and your streaming software.</p>
+<h2 id="step-1-installing-the-virtual-infrastructure">Step 1: Installing the Virtual Infrastructure</h2>
+<p>Before touching OBS, you need a way to route audio between applications. A common choice on Windows and macOS is VB-Audio's VB-CABLE.</p>
+<div class="highlight">
+<h3>Pre-requisites:</h3>
+<ul>
+<li><strong>Virtual Cable:</strong> Download and install "VB-CABLE Virtual Audio Device."</li>
+<li><strong>RVC Software:</strong> Ensure you have a real-time capable RVC client (like W-Okada's Voice Changer or a similar implementation).</li>
+<li><strong>OBS Studio:</strong> Ensure you are running the latest version for optimal audio device support.</li>
+</ul>
+</div>
+<h2 id="step-2-routing-the-audio-path">Step 2: Routing the Audio Path</h2>
+<p>Correct routing is the most critical part of the setup. Follow this path to ensure your voice is transformed before it hits your stream:</p>
+<ol>
+<li><strong>RVC Input:</strong> Set the input device in your RVC software to your physical microphone (e.g., Focusrite USB, Blue Yeti).</li>
+<li><strong>RVC Output:</strong> Set the output device in your RVC software to <strong>CABLE Input (VB-Audio Virtual Cable)</strong>.</li>
+<li><strong>OBS Input:</strong> In OBS, go to Settings -> Audio. Set "Mic/Auxiliary Audio" to <strong>CABLE Output (VB-Audio Virtual Cable)</strong>.</li>
+</ol>
+<div class="highlight">
+<p><strong>Warning:</strong> Never set your physical microphone as an active source in OBS at the same time as the RVC cable, or your audience will hear both your natural voice and the AI voice simultaneously (creating an "echo" effect).</p>
+</div>
+<h2 id="step-3-minimizing-latency-with-asio">Step 3: Minimizing Latency with ASIO</h2>
+<p>The audio driver type affects delay. The RVC project reports about 170 ms end to end for its real-time tool, or about 90 ms with <strong>ASIO</strong> input and output devices, depending on hardware and drivers. If some delay remains, a Render Delay filter on your camera in OBS can keep picture and voice in sync.</p>
+<h2 id="step-4-monitoring-your-performance">Step 4: Monitoring Your Performance</h2>
+<p>To give a good performance, you need to hear what the AI is doing. In OBS, go to the "Advanced Audio Properties" (in the Edit menu). Set "Audio Monitoring" to <strong>Monitor and Output</strong>.</p>
+<ul>
+<li><strong>Monitor Device:</strong> Ensure your "Monitoring Device" in OBS Settings -> Audio is set to your headphones.</li>
+<li><strong>Adjustment:</strong> Hearing your transformed voice in real-time allows you to adjust your pitch and energy to better match the target RVC model.</li>
+</ul>
+<h2 id="step-5-enhancing-with-vst-plugins">Step 5: Enhancing with VST Plugins</h2>
+<p>Even an AI voice needs a bit of professional polish. OBS has built-in audio filters and also supports many VST 2 plugins. You can add either to your Mic/Aux source (the CABLE Output). Useful filters include:</p>
+<ul>
+<li><strong>Noise Gate:</strong> Cleans up any silence between your words.</li>
+<li><strong>Compressor:</strong> Ensures your volume stays consistent, even if you get excited and loud.</li>
+<li><strong>Equalizer (EQ):</strong> Use a high-pass filter to remove low-end rumble and a slight boost in the "presence" range (3-5kHz) to help the voice cut through game audio.</li>
+</ul>
+<h2 id="step-6-stream-deck-integration-and-hotkeys">Step 6: Stream Deck Integration and Hotkeys</h2>
+<p>If your real-time RVC client supports hotkeys for changing models, you can map those keys to a Stream Deck and switch characters without leaving your game. Check the client's documentation first, because not every client has this and loading a model can take a moment.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Integrating RVC with OBS is a technical milestone for any creator. By mastering the routing, minimizing latency, and adding professional audio processing, you can deliver a unique and immersive experience that keeps your audience coming back for more. Your voice is no longer a limitation—it's a creative playground.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://github.com/w-okada/voice-changer">w-okada/voice-changer (GitHub repository)</a>: A real-time voice changer that supports RVC models.</li><li><a href="https://vb-audio.com/Cable/">VB-CABLE Virtual Audio Device</a>: The virtual audio cable used in this guide, for Windows and macOS.</li><li><a href="https://obsproject.com/kb/audio-mixer-guide">Audio Mixer Guide - OBS Knowledge Base</a>: How OBS handles levels, monitoring and advanced audio properties.</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/voice-conversion-for-streamers.html">Voice Conversion for Streamers: Real-Time Engagement</a></li><li><a href="/blog/voice-conversion-gaming.html">Voice Conversion for Gaming: Live Chat or Recorded Lines?</a></li><li><a href="/blog/voice-conversion-virtual-reality.html">Voice Conversion in Virtual Reality and Metaverses</a></li></ul></section>
             </div>
-
-            <h2>Step 2: Routing the Audio Path</h2>
-            <p>Correct routing is the most critical part of the setup. Follow this path to ensure your voice is transformed before it hits your stream:</p>
-            <ol>
-                <li><strong>RVC Input:</strong> Set the input device in your RVC software to your physical microphone (e.g., Focusrite USB, Blue Yeti).</li>
-                <li><strong>RVC Output:</strong> Set the output device in your RVC software to <strong>CABLE Input (VB-Audio Virtual Cable)</strong>.</li>
-                <li><strong>OBS Input:</strong> In OBS, go to Settings -> Audio. Set "Mic/Auxiliary Audio" to <strong>CABLE Output (VB-Audio Virtual Cable)</strong>.</li>
-            </ol>
-            <div class="highlight">
-                <p><strong>Warning:</strong> Never set your physical microphone as an active source in OBS at the same time as the RVC cable, or your audience will hear both your natural voice and the AI voice simultaneously (creating an "echo" effect).</p>
-            </div>
-
-            <h2>Step 3: Minimizing Latency with ASIO</h2>
-            <p>On Windows, standard WASAPI or DirectSound drivers can add 100ms+ of latency, which is noticeable for viewers. To fix this, use <strong>ASIO</strong> drivers if your hardware supports them. If your RVC software supports ASIO, use it for both input and output to achieve the lowest possible "round-trip" delay.</p>
-
-            <h2>Step 4: Monitoring Your Performance</h2>
-            <p>To give a good performance, you need to hear what the AI is doing. In OBS, go to the "Advanced Audio Properties" (click the gear next to your Mic/Aux source). Set "Audio Monitoring" to <strong>Monitor and Output</strong>.</p>
-            <ul>
-                <li><strong>Monitor Device:</strong> Ensure your "Monitoring Device" in OBS Settings -> Audio is set to your headphones.</li>
-                <li><strong>Adjustment:</strong> Hearing your transformed voice in real-time allows you to adjust your pitch and energy to better match the target RVC model.</li>
-            </ul>
-
-            <h2>Step 5: Enhancing with VST Plugins</h2>
-            <p>Even an AI voice needs a bit of professional polish. OBS allows you to add VST filters to your Mic/Aux source (the CABLE Output). Recommended filters include:</p>
-            <ul>
-                <li><strong>Noise Gate:</strong> Cleans up any silence between your words.</li>
-                <li><strong>Compressor:</strong> Ensures your volume stays consistent, even if you get excited and loud.</li>
-                <li><strong>Equalizer (EQ):</strong> Use a high-pass filter to remove low-end rumble and a slight boost in the "presence" range (3-5kHz) to help the voice cut through game audio.</li>
-            </ul>
-
-            <h2>Step 6: Stream Deck Integration and Hotkeys</h2>
-            <p>The most advanced streamers use a Stream Deck to switch RVC models on the fly. Most RVC software allows you to bind specific models to hotkeys. You can then map these hotkeys to your Stream Deck, allowing you to switch characters instantly during a broadcast without ever leaving your game.</p>
-
-            <h2>Conclusion</h2>
-            <p>Integrating RVC with OBS is a technical milestone for any creator. By mastering the routing, minimizing latency, and adding professional audio processing, you can deliver a unique and immersive experience that keeps your audience coming back for more. Your voice is no longer a limitation—it's a creative playground.</p>
-        
-
-            <a href="/" class="cta">Explore Voice AI with Momentum</a>
-
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p style="margin-top: 16px;">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

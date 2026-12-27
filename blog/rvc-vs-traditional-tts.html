@@ -4,217 +4,179 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RVC vs Traditional TTS: Which is Better for Voice AI? | Momentum</title>
-    <meta name="description" content="Compare RVC voice conversion with traditional text-to-speech technology. Learn the differences, advantages, and when to use each approach.">
+    <meta name="description" content="Voice conversion starts from a recording and text-to-speech starts from text. How to decide which one your project needs.">
     <meta name="keywords" content="RVC vs TTS, voice conversion vs text to speech, RVC comparison, voice AI comparison">
-    <meta name="author" content="Momentum Team">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/rvc-vs-traditional-tts.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
     <meta property="og:title" content="RVC vs Traditional TTS: Which is Better for Voice AI?">
-    <meta property="og:description" content="Compare RVC voice conversion with traditional text-to-speech technology and learn when to use each.">
+    <meta property="og:description" content="Voice conversion starts from a recording and text-to-speech starts from text. How to decide which one your project needs.">
     <meta property="og:url" content="https://momentumrvc.app/blog/rvc-vs-traditional-tts.html">
     <meta property="og:site_name" content="Momentum">
     <meta property="og:image" content="https://momentumrvc.app/icon.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RVC vs Traditional TTS">
-    <meta name="twitter:description" content="Compare RVC voice conversion with traditional text-to-speech technology.">
-    <meta name="twitter:image" content="https://momentumrvc.app/icon.png">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"RVC vs Traditional TTS: Which is Better for Voice AI?","datePublished":"2024-02-15T10:00:00Z","author":{"@type":"Organization","name":"Momentum Team"}}
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "RVC vs Traditional TTS: Which is Better for Voice AI?", "description": "Voice conversion starts from a recording and text-to-speech starts from text. How to decide which one your project needs.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/rvc-vs-traditional-tts.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; color: #0a0a0a; text-decoration: none; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        h3 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
-        p { margin-bottom: 20px; color: #525252; font-size: 16px; }
-        ul, ol { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; border-radius: 4px; }
-        table { width: 100%; border-collapse: collapse; margin: 24px 0; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e5e5; }
-        th { background: #f5f5f5; font-weight: 600; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; font-weight: 500; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-    <div class="container">
-        <article>
-            <h1>RVC vs Traditional TTS: Which is Better for Voice AI?</h1>
-            <div class="meta">
-                <time datetime="2024-02-15">Published on February 15, 2024</time> • 8 min read
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>RVC vs Traditional TTS: Which is Better for Voice AI?</h1>
             </div>
-
-            <p>Voice AI encompasses two main technologies: RVC (Retrieval-based Voice Conversion) and TTS (Text-to-Speech). While both generate voice audio, they serve different purposes and excel in different scenarios. This guide helps you understand which technology fits your needs.</p>
-
-            <h2>Understanding the Fundamental Difference</h2>
-            <p>The core distinction lies in their input and purpose:</p>
-            <ul>
-                <li><strong>TTS:</strong> Converts written text into spoken audio</li>
-                <li><strong>RVC:</strong> Transforms existing audio from one voice to another</li>
-            </ul>
-
-            <h2>Traditional Text-to-Speech (TTS)</h2>
-            <p>TTS systems generate speech from text input, enabling computers to "read" written content aloud.</p>
-
-            <h3>How TTS Works</h3>
-            <ul>
-                <li>Text processing and normalization</li>
-                <li>Phoneme generation from text</li>
-                <li>Acoustic model synthesis</li>
-                <li>Waveform generation through vocoding</li>
-            </ul>
-
-            <h3>TTS Advantages</h3>
-            <ul>
-                <li>Creates speech from any text without audio input</li>
-                <li>Consistent output quality</li>
-                <li>Supports multiple languages easily</li>
-                <li>Efficient for generating new content</li>
-            </ul>
-
-            <h3>TTS Limitations</h3>
-            <ul>
-                <li>Can sound synthetic or robotic</li>
-                <li>Limited emotional expression</li>
-                <li>Requires extensive training data</li>
-                <li>Difficult to capture unique voice characteristics</li>
-            </ul>
-
-            <h2>RVC Voice Conversion</h2>
-            <p>RVC transforms existing audio recordings by changing voice characteristics while preserving content and expression.</p>
-
-            <h3>How RVC Works</h3>
-            <ul>
-                <li>Analyzes source audio characteristics</li>
-                <li>Extracts content and prosody features</li>
-                <li>Applies target voice characteristics</li>
-                <li>Generates transformed audio output</li>
-            </ul>
-
-            <h3>RVC Advantages</h3>
-            <ul>
-                <li>More natural-sounding output</li>
-                <li>Preserves emotional expression and nuance</li>
-                <li>Maintains original timing and prosody</li>
-                <li>Better voice similarity to target</li>
-            </ul>
-
-            <h3>RVC Limitations</h3>
-            <ul>
-                <li>Requires audio input (can't generate from text alone)</li>
-                <li>Quality depends on input audio quality</li>
-                <li>Needs separate voice models for each target voice</li>
-                <li>May introduce artifacts in poor conditions</li>
-            </ul>
-
-            <h2>Side-by-Side Comparison</h2>
-            <table>
-                <tr>
-                    <th>Feature</th>
-                    <th>TTS</th>
-                    <th>RVC</th>
-                </tr>
-                <tr>
-                    <td>Input</td>
-                    <td>Text</td>
-                    <td>Audio</td>
-                </tr>
-                <tr>
-                    <td>Naturalness</td>
-                    <td>Moderate</td>
-                    <td>High</td>
-                </tr>
-                <tr>
-                    <td>Emotion Preservation</td>
-                    <td>Limited</td>
-                    <td>Excellent</td>
-                </tr>
-                <tr>
-                    <td>Use Case</td>
-                    <td>Content generation</td>
-                    <td>Voice transformation</td>
-                </tr>
-                <tr>
-                    <td>Setup Complexity</td>
-                    <td>Moderate</td>
-                    <td>Moderate</td>
-                </tr>
-            </table>
-
-            <h2>When to Use TTS</h2>
-            <div class="highlight">
-                <p><strong>Choose TTS when you need to:</strong></p>
-                <ul>
-                    <li>Generate speech from text documents or data</li>
-                    <li>Create voice assistants or chatbots</li>
-                    <li>Produce audiobooks from written content</li>
-                    <li>Develop accessibility features for screen readers</li>
-                    <li>Generate content without existing audio</li>
-                </ul>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62.1L4 35.8L8 81.3L12 26.5L16 84.6L20 26.6L24 78.2L28 24.5L32 73.9L36 35.6L40 61.8L44 49.0L48 51.3L52 49.2L56 51.3L60 48.9L64 59.5L68 25.7L72 77.7L76 15.5L80 74.2L84 11.4L88 83.3L92 23.7L96 62.8L100 48.9L104 51.4L108 49.1L112 58.1L116 34.5L120 62.8L124 30.3L128 74.7L132 25.2L136 83.0L140 15.9L144 85.6L148 26.4L152 74.5L156 19.9L160 87.3L164 22.5L168 93.8L172 17.7L176 86.4L180 11.4L184 75.0L188 21.1L192 70.9L196 26.9L200 74.1L204 24.5L208 67.7L212 36.4L216 55.9L220 48.6L224 51.2L228 48.7L232 50.9L236 41.2L240 70.2L244 23.7L248 79.8L252 27.0L256 87.8L260 20.3L264 84.6L268 16.6L272 71.4L276 23.1L280 68.3L284 42.1L288 51.0L292 48.8L296 51.2L300 49.2L304 50.9L308 43.1L312 60.7L316 32.8L320 80.8L324 30.5L328 71.6L332 17.7L336 87.3L340 13.6L344 78.8L348 22.7L352 77.6L356 30.1L360 62.2L364 42.0L368 51.2L372 49.0L376 50.8L380 42.8L384 59.4L388 33.1L392 61.8L396 35.5L400 62.8L404 31.5L408 61.6L412 44.6L416 51.3L420 48.9L424 55.4L428 39.6L432 59.6L436 34.2L440 70.3L444 31.9L448 70.1L452 29.0L456 72.6L460 28.6L464 70.5L468 30.4L472 64.3L476 38.2L480 61.1L484 41.2L488 54.8L492 48.6L496 50.8L500 42.7L504 66.0L508 30.8L512 73.8L516 30.9L520 69.8L524 29.7L528 74.0L532 28.9L536 63.0L540 42.4L544 50.9L548 49.1L552 51.2L556 49.1L560 51.2L564 42.3L568 69.5L572 34.0L576 70.9L580 29.7L584 86.2L588 18.5L592 74.6L596 11.8L600 75.4L604 27.1L608 68.3L612 29.6L616 67.8L620 40.5L624 51.3L628 49.2L632 61.7L636 33.8L640 67.1L644 26.3L648 73.2L652 13.0L656 86.4L660 30.9L664 72.9L668 34.7L672 60.8L676 48.7L680 50.9L684 41.2L688 63.5L692 24.2L696 77.0L700 19.1L704 71.7L708 19.1L712 78.7L716 27.8L720 65.0L724 43.8L728 50.8L732 48.7L736 61.9L740 32.6L744 82.3L748 20.9L752 83.7L756 21.5L760 70.6L764 34.5L768 58.2L772 48.8L776 51.1L780 49.1L784 54.4L788 43.5L792 61.0L796 40.1L800 69.1L804 35.1L808 71.1L812 30.7L816 75.8L820 31.4L824 68.0L828 25.1L832 78.9L836 21.9L840 78.7L844 33.1L848 71.6L852 28.4L856 73.4L860 35.5L864 63.6L868 33.9L872 69.9L876 34.2L880 58.3L884 43.3L888 54.8L892 49.0L896 51.2L900 49.0L904 56.9L908 37.8L912 64.7L916 31.5L920 75.4L924 24.3L928 75.0L932 31.3L936 67.3L940 32.7L944 66.2L948 38.6L952 55.0L956 48.6L960 51.0L964 49.1L968 51.2L972 49.0L976 55.1L980 38.2L984 70.4L988 35.2L992 73.5L996 22.5L1000 73.1L1004 19.9L1008 72.5L1012 23.3L1016 65.5L1020 36.1L1024 68.7L1028 40.9L1032 56.2L1036 48.8L1040 51.4L1044 37.2L1048 76.7L1052 24.8L1056 84.4L1060 20.8L1064 90.5L1068 15.8L1072 72.7L1076 37.7L1080 50.9L1084 49.1L1088 51.2L1092 48.8L1096 51.2L1100 43.6L1104 68.5L1108 34.5L1112 71.5L1116 29.1L1120 72.0L1124 17.1L1128 79.6L1132 14.0L1136 90.2L1140 17.3L1144 73.1L1148 28.9L1152 70.9L1156 35.6L1160 61.5L1164 40.9L1168 51.1L1172 48.9L1176 51.1L1180 44.5L1184 63.3L1188 37.7L1192 68.1L1196 36.2L1200 71.8"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>3 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#understanding-the-fundamental-difference">Understanding the Fundamental Difference</a></li><li><a href="#traditional-text-to-speech-tts">Traditional Text-to-Speech (TTS)</a></li><li><a href="#rvc-voice-conversion">RVC Voice Conversion</a></li><li><a href="#side-by-side-comparison">Side-by-Side Comparison</a></li><li><a href="#when-to-use-tts">When to Use TTS</a></li><li><a href="#when-to-use-rvc">When to Use RVC</a></li><li><a href="#hybrid-approaches">Hybrid Approaches</a></li><li><a href="#the-future-convergence">The Future: Convergence</a></li><li><a href="#practical-recommendation">Practical Recommendation</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>Two common voice AI technologies are RVC (Retrieval-based Voice Conversion) and TTS (Text-to-Speech). While both generate voice audio, they serve different purposes and excel in different scenarios. This guide helps you understand which technology fits your needs.</p>
+<h2 id="understanding-the-fundamental-difference">Understanding the Fundamental Difference</h2>
+<p>The core distinction lies in their input and purpose:</p>
+<ul>
+<li><strong>TTS:</strong> Converts written text into spoken audio</li>
+<li><strong>RVC:</strong> Transforms existing audio from one voice to another</li>
+</ul>
+<h2 id="traditional-text-to-speech-tts">Traditional Text-to-Speech (TTS)</h2>
+<p>TTS systems generate speech from text input, enabling computers to "read" written content aloud.</p>
+<h3>How TTS Works</h3>
+<ul>
+<li>Text processing and normalization</li>
+<li>Phoneme generation from text</li>
+<li>Acoustic model synthesis</li>
+<li>Waveform generation through vocoding</li>
+</ul>
+<h3>TTS Advantages</h3>
+<ul>
+<li>Creates speech from any text without audio input</li>
+<li>Consistent output quality</li>
+<li>Supports multiple languages easily</li>
+<li>Efficient for generating new content</li>
+</ul>
+<h3>TTS Limitations</h3>
+<ul>
+<li>Can sound synthetic or robotic</li>
+<li>Emotion is harder to direct than with a human performance</li>
+<li>Requires extensive training data</li>
+<li>Matching a specific voice needs voice cloning or custom training</li>
+</ul>
+<h2 id="rvc-voice-conversion">RVC Voice Conversion</h2>
+<p>RVC transforms existing audio recordings by changing voice characteristics while preserving content and expression.</p>
+<h3>How RVC Works</h3>
+<ul>
+<li>Analyzes source audio characteristics</li>
+<li>Extracts content and prosody features</li>
+<li>Applies target voice characteristics</li>
+<li>Generates transformed audio output</li>
+</ul>
+<h3>RVC Advantages</h3>
+<ul>
+<li>Keeps the natural delivery of a human recording</li>
+<li>Preserves emotional expression and nuance</li>
+<li>Maintains original timing and prosody</li>
+<li>One recording can be converted with different voice models</li>
+</ul>
+<h3>RVC Limitations</h3>
+<ul>
+<li>Requires audio input (can't generate from text alone)</li>
+<li>Quality depends on input audio quality</li>
+<li>Needs separate voice models for each target voice</li>
+<li>May introduce artifacts in poor conditions</li>
+</ul>
+<h2 id="side-by-side-comparison">Side-by-Side Comparison</h2>
+<div class="scroll"><table><thead><tr>
+<th>Feature</th>
+<th>TTS</th>
+<th>RVC</th>
+</tr></thead>
+<tr>
+<td>Input</td>
+<td>Text</td>
+<td>Audio</td>
+</tr>
+<tr>
+<td>Naturalness</td>
+<td>Can be close to recorded speech with good neural models</td>
+<td>Depends on the recording and the voice model</td>
+</tr>
+<tr>
+<td>Emotion Preservation</td>
+<td>Generated by the model</td>
+<td>Follows the source recording</td>
+</tr>
+<tr>
+<td>Use Case</td>
+<td>Content generation</td>
+<td>Voice transformation</td>
+</tr>
+<tr>
+<td>Setup Complexity</td>
+<td>Moderate</td>
+<td>Moderate</td>
+</tr>
+</table></div>
+<h2 id="when-to-use-tts">When to Use TTS</h2>
+<div class="highlight">
+<p><strong>Choose TTS when you need to:</strong></p>
+<ul>
+<li>Generate speech from text documents or data</li>
+<li>Create voice assistants or chatbots</li>
+<li>Produce audiobooks from written content</li>
+<li>Develop accessibility features for screen readers</li>
+<li>Generate content without existing audio</li>
+</ul>
+</div>
+<h2 id="when-to-use-rvc">When to Use RVC</h2>
+<div class="highlight">
+<p><strong>Choose RVC when you need to:</strong></p>
+<ul>
+<li>Change voice in existing recordings</li>
+<li>Create character voices for animation or games</li>
+<li>Dub content while maintaining expression</li>
+<li>Modify voice characteristics in podcasts or videos</li>
+<li>Preserve emotional nuance while changing voice</li>
+</ul>
+</div>
+<h2 id="hybrid-approaches">Hybrid Approaches</h2>
+<p>Many modern applications combine both technologies:</p>
+<ul>
+<li>Use TTS to generate initial speech from text</li>
+<li>Apply RVC to transform the TTS output to a specific voice</li>
+<li>Achieve both text flexibility and voice authenticity</li>
+</ul>
+<h2 id="the-future-convergence">The Future: Convergence</h2>
+<p>Emerging technologies are blurring the lines between TTS and RVC. Advanced models now offer:</p>
+<ul>
+<li>Zero-shot voice cloning from minimal samples</li>
+<li>End-to-end systems combining synthesis and conversion</li>
+<li>Improved emotional control in both TTS and RVC</li>
+<li>Real-time processing capabilities</li>
+</ul>
+<h2 id="practical-recommendation">Practical Recommendation</h2>
+<p>If you already have a spoken performance and want to keep its delivery, RVC is the better fit. <a href="/">Momentum</a> is a desktop app that converts recorded or imported audio with RVC models in ONNX format.</p>
+<p>If you're working with existing audio content and want natural-sounding voice transformations, RVC is the clear choice. For generating speech from text, TTS remains the go-to solution.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://arxiv.org/abs/1712.05884">Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions (Tacotron 2)</a>: A neural TTS system rated close to professionally recorded speech.</li><li><a href="https://arxiv.org/abs/2106.06103">Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech (VITS)</a>: The end-to-end TTS design that RVC also builds on.</li><li><a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/blob/main/docs/en/README.en.md">RVC WebUI README (English)</a>: What RVC does and how it is set up.</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/ai-voice-synthesis-explained.html">AI Voice Synthesis Explained: From Text to Speech</a></li><li><a href="/blog/future-of-voice-ai.html">The Future of Voice AI: Trends and Predictions</a></li><li><a href="/blog/what-is-rvc-voice-conversion.html">What Is RVC Voice Conversion? A Plain-English Guide</a></li></ul></section>
             </div>
-
-            <h2>When to Use RVC</h2>
-            <div class="highlight">
-                <p><strong>Choose RVC when you need to:</strong></p>
-                <ul>
-                    <li>Change voice in existing recordings</li>
-                    <li>Create character voices for animation or games</li>
-                    <li>Dub content while maintaining expression</li>
-                    <li>Modify voice characteristics in podcasts or videos</li>
-                    <li>Preserve emotional nuance while changing voice</li>
-                </ul>
-            </div>
-
-            <h2>Hybrid Approaches</h2>
-            <p>Many modern applications combine both technologies:</p>
-            <ul>
-                <li>Use TTS to generate initial speech from text</li>
-                <li>Apply RVC to transform the TTS output to a specific voice</li>
-                <li>Achieve both text flexibility and voice authenticity</li>
-            </ul>
-
-            <h2>The Future: Convergence</h2>
-            <p>Emerging technologies are blurring the lines between TTS and RVC. Advanced models now offer:</p>
-            <ul>
-                <li>Zero-shot voice cloning from minimal samples</li>
-                <li>End-to-end systems combining synthesis and conversion</li>
-                <li>Improved emotional control in both TTS and RVC</li>
-                <li>Real-time processing capabilities</li>
-            </ul>
-
-            <h2>Practical Recommendation</h2>
-            <p>For most voice transformation needs, RVC offers superior naturalness and expression preservation. <a href="/">Momentum</a> focuses on RVC technology, providing high-quality voice conversion with ONNX model support.</p>
-
-            <p>If you're working with existing audio content and want natural-sounding voice transformations, RVC is the clear choice. For generating speech from text, TTS remains the go-to solution.</p>
-
-            <a href="/" class="cta">Try RVC Voice Conversion with Momentum</a>
-
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p style="margin-top: 16px;">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

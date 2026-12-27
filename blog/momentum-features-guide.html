@@ -3,162 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Momentum Features Guide: Master Voice Conversion | Momentum</title>
-    <meta name="description" content="Complete guide to Momentum's features for voice conversion. Learn how to use ONNX models, adjust parameters, and achieve professional results.">
-    <meta name="keywords" content="Momentum app, voice conversion software, RVC software, ONNX voice conversion, Momentum tutorial">
-    <meta name="author" content="Momentum Team">
+    <title>Momentum Guide: Every Control on the Main Screen | Momentum</title>
+    <meta name="description" content="What each part of the Momentum app does, how to install it on Windows, macOS and Linux, and what the app does not do.">
+    <meta name="keywords" content="Momentum app, Momentum RVC guide, voice conversion app, install Momentum">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/momentum-features-guide.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Momentum Features Guide: Master Voice Conversion">
+    <meta property="og:title" content="Momentum Guide: Every Control on the Main Screen">
+    <meta property="og:description" content="What each part of the Momentum app does, how to install it on Windows, macOS and Linux, and what the app does not do.">
     <meta property="og:url" content="https://momentumrvc.app/blog/momentum-features-guide.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:site_name" content="Momentum">
+    <meta property="og:image" content="https://momentumrvc.app/icon.png">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"HowTo","name":"Momentum Features Guide","datePublished":"2024-03-15T10:00:00Z"}
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Momentum Guide: Every Control on the Main Screen", "description": "What each part of the Momentum app does, how to install it on Windows, macOS and Linux, and what the app does not do.", "datePublished": "2026-01-11", "dateModified": "2026-12-26", "mainEntityOfPage": "https://momentumrvc.app/blog/momentum-features-guide.html", "author": {"@type": "Person", "name": "Omarkanj", "url": "https://momentumrvc.app/about.html"}, "publisher": {"@type": "Organization", "name": "Momentum", "url": "https://momentumrvc.app/"}}
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; text-decoration: none; color: #0a0a0a; }
-        article { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 48px; }
-        h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-        .meta { color: #737373; font-size: 14px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #f5f5f5; }
-        h2 { font-size: 28px; font-weight: 600; margin-top: 40px; margin-bottom: 16px; }
-        h3 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
-        p { margin-bottom: 20px; color: #525252; }
-        ul, ol { margin-bottom: 20px; padding-left: 24px; }
-        li { margin-bottom: 8px; color: #525252; }
-        .highlight { background: #f5f5f5; border-left: 4px solid #0a0a0a; padding: 20px; margin: 24px 0; }
-        .cta { background: #0a0a0a; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 32px; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-    <div class="container">
-        <article>
-            <h1>Momentum Features Guide: Master Voice Conversion</h1>
-            <div class="meta"><time datetime="2024-03-15">March 15, 2024</time> • 8 min read</div>
-            <p>Momentum is a powerful, free voice conversion application supporting ONNX models for high-quality audio transformation. This guide walks through all features to help you get professional results.</p>
-            <h2>Getting Started</h2>
-            <p>Momentum provides a simple, intuitive interface designed to make voice conversion accessible to everyone:</p>
-            <ul>
-                <li>Download and install for Windows, macOS, or Linux</li>
-                <li>Load your ONNX voice models</li>
-                <li>Import or record audio</li>
-                <li>Apply voice conversion</li>
-                <li>Export your results</li>
-            </ul>
-            <div class="highlight">
-                <p><strong>100% Free:</strong> Momentum is completely free to use with no hidden costs, subscriptions, or limitations.</p>
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>Momentum Guide: Every Control on the Main Screen</h1>
             </div>
-            <h2>Core Features</h2>
-            <h3>ONNX Model Support</h3>
-            <p>Momentum natively supports ONNX format voice models, providing cross-platform compatibility and optimized performance. Simply load your .onnx model file to begin.</p>
-            <h3>Audio Import</h3>
-            <p>Import audio from various sources:</p>
-            <ul>
-                <li>Load audio files (WAV, MP3, and other common formats)</li>
-                <li>Record directly within the application</li>
-                <li>Drag and drop for quick import</li>
-            </ul>
-            <h3>Real-Time Preview</h3>
-            <p>Preview your voice conversion settings before committing to full processing, saving time and enabling rapid experimentation.</p>
-            <h2>Parameter Controls</h2>
-            <p>Fine-tune your voice conversion with these key parameters:</p>
-            <h3>Pitch Adjustment</h3>
-            <p>Control the fundamental frequency of converted voice. Measured in semitones, typical range is -12 to +12. <a href="/blog/pitch-control-guide.html">Learn more about pitch control</a>.</p>
-            <h3>Index Rate</h3>
-            <p>Controls feature retrieval strength from the model. Range 0.0 to 1.0:</p>
-            <ul>
-                <li><strong>Lower values (0.3-0.5):</strong> More original voice characteristics</li>
-                <li><strong>Higher values (0.7-0.9):</strong> Stronger target voice similarity</li>
-            </ul>
-            <h3>Filter Radius</h3>
-            <p>Smooths pitch changes for more natural sound. Typical range 0-7:</p>
-            <ul>
-                <li><strong>Lower values:</strong> Preserve pitch variations</li>
-                <li><strong>Higher values:</strong> Smoother, more averaged pitch</li>
-            </ul>
-            <h2>Workflow Best Practices</h2>
-            <p>Follow this workflow for optimal results:</p>
-            <ol>
-                <li>Start with high-quality input audio</li>
-                <li>Load appropriate ONNX model for your use case</li>
-                <li>Begin with default parameters</li>
-                <li>Preview and adjust pitch first</li>
-                <li>Fine-tune index rate for quality</li>
-                <li>Adjust filter radius for smoothness</li>
-                <li>Export when satisfied with results</li>
-            </ol>
-            <h2>Tips for Best Results</h2>
-            <div class="highlight">
-                <ul>
-                    <li>Use clean, noise-free input audio</li>
-                    <li>Match model characteristics to your needs</li>
-                    <li>Make small parameter adjustments</li>
-                    <li>Test with short clips before processing long files</li>
-                    <li>Keep multiple models organized</li>
-                </ul>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 57.8L4 39.4L8 68.9L12 29.3L16 71.3L20 29.2L24 75.8L28 17.3L32 78.1L36 22.9L40 74.6L44 15.9L48 76.9L52 26.5L56 78.5L60 30.9L64 70.5L68 30.6L72 66.2L76 36.9L80 57.7L84 49.2L88 50.9L92 40.2L96 64.1L100 34.4L104 82.0L108 16.1L112 75.1L116 7.8L120 78.8L124 20.9L128 85.9L132 22.2L136 77.6L140 15.1L144 80.6L148 24.4L152 70.5L156 42.0L160 51.2L164 48.7L168 51.1L172 48.7L176 51.0L180 45.4L184 61.6L188 34.3L192 66.9L196 30.7L200 68.1L204 27.2L208 72.8L212 34.5L216 65.7L220 33.4L224 60.9L228 36.7L232 58.8L236 46.2L240 50.9L244 49.1L248 51.1L252 49.1L256 51.3L260 44.3L264 61.0L268 39.9L272 67.6L276 33.2L280 71.7L284 22.4L288 74.3L292 32.1L296 70.9L300 23.0L304 77.0L308 24.0L312 72.5L316 25.7L320 64.4L324 38.3L328 59.0L332 45.5L336 51.3L340 48.8L344 56.7L348 34.6L352 63.8L356 26.4L360 75.4L364 25.2L368 64.9L372 33.0L376 58.1L380 48.9L384 51.3L388 48.8L392 58.6L396 38.4L400 66.8L404 24.1L408 74.5L412 28.6L416 73.9L420 29.1L424 70.5L428 38.8L432 58.4L436 49.0L440 50.8L444 48.7L448 54.9L452 37.4L456 62.5L460 32.9L464 68.4L468 33.6L472 69.0L476 31.7L480 70.7L484 30.3L488 68.3L492 39.8L496 54.3L500 49.2L504 50.8L508 48.8L512 54.0L516 38.7L520 60.0L524 36.2L528 71.7L532 32.7L536 69.9L540 24.4L544 76.1L548 26.2L552 75.0L556 33.6L560 66.2L564 33.4L568 63.0L572 37.7L576 55.7L580 49.0L584 50.9L588 49.2L592 53.2L596 42.7L600 59.5L604 34.3L608 63.1L612 34.3L616 70.4L620 25.6L624 68.1L628 31.3L632 68.2L636 31.0L640 66.1L644 35.8L648 63.5L652 33.7L656 67.3L660 39.3L664 59.2L668 43.8L672 53.5L676 48.9L680 50.9L684 48.8L688 51.1L692 48.8L696 54.2L700 40.2L704 65.9L708 36.4L712 68.2L716 31.5L720 69.9L724 24.1L728 72.6L732 23.3L736 68.4L740 28.6L744 65.9L748 27.7L752 61.1L756 36.1L760 57.5L764 49.1L768 51.0L772 49.2L776 57.2L780 34.9L784 69.6L788 33.2L792 75.2L796 18.3L800 71.7L804 23.5L808 86.0L812 29.6L816 77.0L820 21.8L824 74.2L828 36.2L832 57.9L836 49.0L840 51.1L844 48.7L848 50.9L852 48.7L856 58.2L860 35.7L864 64.0L868 27.9L872 69.4L876 17.5L880 81.7L884 22.1L888 75.0L892 15.8L896 90.1L900 13.9L904 82.3L908 21.5L912 74.6L916 26.9L920 64.8L924 34.1L928 55.6L932 49.2L936 50.8L940 40.2L944 63.4L948 31.5L952 68.7L956 27.0L960 66.9L964 31.6L968 65.2L972 43.0L976 51.2L980 49.0L984 51.1L988 44.1L992 61.0L996 37.0L1000 68.3L1004 29.8L1008 61.7L1012 33.1L1016 64.1L1020 40.6L1024 62.1L1028 44.9L1032 51.1L1036 49.1L1040 51.0L1044 48.8L1048 57.1L1052 36.9L1056 67.4L1060 31.5L1064 68.4L1068 32.7L1072 67.6L1076 24.8L1080 67.4L1084 35.6L1088 62.4L1092 38.3L1096 57.6L1100 49.1L1104 51.0L1108 48.9L1112 57.5L1116 32.0L1120 66.7L1124 25.0L1128 83.0L1132 21.0L1136 74.8L1140 14.6L1144 85.0L1148 16.1L1152 76.7L1156 27.8L1160 76.6L1164 23.6L1168 68.6L1172 38.3L1176 59.0L1180 49.0L1184 50.9L1188 48.7L1192 55.1L1196 38.7L1200 63.5"/></svg>
+        </div>
+        <article class="sheet">
+            <aside class="side"><div class="side-in"><p>By <a href="/about.html" rel="author">Omarkanj</a></p><p><time datetime="2026-01-11">January 11, 2026</time></p><p>Updated <time datetime="2026-12-26">December 26, 2026</time></p><p>2 min read</p><nav class="toc" aria-label="On this page"><ul><li><a href="#the-main-screen">The main screen</a></li><li><a href="#installing">Installing</a></li><li><a href="#what-momentum-doesn-t-do">What Momentum doesn't do</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav></div></aside>
+            <div class="prose">
+<p>Momentum is a free desktop app that converts recorded speech or singing into another voice. This page covers version 1.1.0 and explains every control on the main screen.</p>
+<figure><img src="/images/momentum-app.png" alt="Momentum's main window: a Model menu, Record and Import Audio on the left, and a Pitch Shift slider, Convert Voice button and Output list on the right" width="1100" height="733" loading="lazy"><figcaption>Momentum's main window before a model is selected.</figcaption></figure>
+<h2 id="the-main-screen">The main screen</h2>
+<h3>Model</h3>
+<p>Choose the voice you want. Momentum works with RVC models in <a href="/blog/how-to-use-onnx-models.html">ONNX format</a>. Version 1.1.0 added a default repository of experimental models to try.</p>
+<h3>Input</h3>
+<ul>
+<li><strong>Record</strong> captures your microphone. A timer shows the length, and the square button stops the recording.</li>
+<li><strong>Import Audio</strong> loads an existing file. Since version 1.1.0 you can also drag a file onto the box. The app checks the format and size for you.</li>
+<li>After either one, a small player lets you listen back. <strong>Clear</strong> removes the clip so you can start again.</li>
+</ul>
+<h3>Pitch Shift</h3>
+<p>This raises or lowers the voice in semitones. Start at 0 for a similar voice. For a much higher or lower one, the <a href="/blog/pitch-control-guide.html">pitch guide</a> shows how to work out a starting value.</p>
+<h3>Convert Voice</h3>
+<p>This starts the conversion. A progress bar appears below the button. The first step is loading the model.</p>
+<h3>Output</h3>
+<p>Finished conversions are listed with their date and size. You can play a result, save it with <strong>Export</strong>, or delete it with the bin icon.</p>
+<figure class="small"><img src="/images/momentum-output.png" alt="Pitch Shift set to 3 semitones, the Convert Voice button, and one converted WAV file in the Output list with an Export button" width="660" height="524" loading="lazy"><figcaption>After a conversion: pitch at +3 semitones and one result ready to export.</figcaption></figure>
+<h2 id="installing">Installing</h2>
+<div class="scroll"><table><thead><tr><th>System</th><th>File</th><th>What to expect</th></tr></thead><tbody>
+<tr><td>Windows</td><td><code>.exe</code> installer</td><td>SmartScreen may warn you. Choose "More info", then "Run anyway".</td></tr>
+<tr><td>macOS</td><td><code>.dmg</code> (arm64, for Apple silicon)</td><td>macOS will block the app until you run the command below.</td></tr>
+<tr><td>Linux</td><td><code>.AppImage</code></td><td>Make the file executable with <code>chmod +x</code> first.</td></tr>
+</tbody></table></div>
+<p>On macOS, open Terminal and run:</p>
+<pre><code>xattr -d com.apple.quarantine /path/to/Momentum.app</code></pre>
+<p>These warnings appear because the app isn't code-signed. Only skip them for a copy you downloaded from <a href="/">momentumrvc.app</a> or the <a href="https://github.com/OmarKanj/momentum-website/releases">official releases page</a>.</p>
+<h2 id="what-momentum-doesn-t-do">What Momentum doesn't do</h2>
+<ul>
+<li><strong>Live voice changing.</strong> It converts recordings. For calls and streams, read <a href="/blog/real-time-voice-conversion.html">how live conversion works</a>.</li>
+<li><strong>Training.</strong> You bring a finished model.</li>
+<li><strong><code>.pth</code> models.</strong> Only ONNX is supported for now.</li>
+<li><strong>Text-to-speech.</strong> It needs a voice recording as input.</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Try this</th></tr></thead><tbody>
+<tr><td>The result sounds noisy or robotic</td><td>Use a cleaner recording. Background noise and echo are the usual causes.</td></tr>
+<tr><td>The voice is too high or too low</td><td>Move Pitch Shift by 2 semitones and convert again.</td></tr>
+<tr><td>A model won't load</td><td>Check that it's an RVC voice model in <code>.onnx</code> format, and download it again in case the file is damaged.</td></tr>
+<tr><td>Recording is silent</td><td>Allow microphone access for Momentum in your system's privacy settings.</td></tr>
+</tbody></table></div>
+<p>Still stuck? <a href="https://github.com/OmarKanj/momentum-website/issues">Open an issue on GitHub</a> with your system, the app version and what you did just before the problem.</p>
+<a href="/" class="button">Get Momentum, free</a>
+<section class="after"><h3 class="h">Further reading</h3><ul><li><a href="https://github.com/OmarKanj/momentum-website/releases">Momentum releases</a>: downloads and full change log</li><li><a href="https://github.com/OmarKanj/momentum-website/issues">Report a bug or suggest a feature</a>: the public issue tracker</li><li><a href="https://onnx.ai/">ONNX</a>: the model format Momentum uses</li></ul></section>
+<section class="after"><h3 class="h">Related articles</h3><ul><li><a href="/blog/how-to-use-onnx-models.html">How to Use ONNX Models for Voice Conversion</a></li><li><a href="/blog/pitch-control-guide.html">Pitch Control in Voice Conversion: Find the Right Setting</a></li><li><a href="/blog/audio-quality-optimization.html">Audio Quality Optimization for Voice Conversion</a></li></ul></section>
             </div>
-            <h2>Common Use Cases</h2>
-            <h3>Content Creation</h3>
-            <p>Transform voices for YouTube videos, podcasts, and creative projects without expensive voice actors.</p>
-            <h3>Character Voices</h3>
-            <p>Create distinct character voices for animation, gaming, or storytelling content.</p>
-            <h3>Voice Privacy</h3>
-            <p>Protect identity in interviews, testimonials, or sensitive recordings while maintaining natural speech.</p>
-            <h2>Troubleshooting</h2>
-            <h3>Poor Output Quality</h3>
-            <p>Solutions:</p>
-            <ul>
-                <li>Check input audio quality</li>
-                <li>Verify model is appropriate for your use case</li>
-                <li>Adjust pitch and index rate parameters</li>
-                <li>Try different filter radius settings</li>
-            </ul>
-            <h3>Model Won't Load</h3>
-            <p>Solutions:</p>
-            <ul>
-                <li>Verify file is valid ONNX format</li>
-                <li>Check file isn't corrupted</li>
-                <li>Ensure sufficient system memory</li>
-                <li>Update to latest Momentum version</li>
-            </ul>
-            <h2>Platform-Specific Notes</h2>
-            <h3>macOS Users</h3>
-            <p>Since Momentum isn't code-signed, you may need to remove quarantine attribute after downloading. See the <a href="/">download page</a> for detailed instructions.</p>
-            <h3>Windows Users</h3>
-            <p>SmartScreen may show a warning. Click "More info" then "Run anyway" to proceed with installation.</p>
-            <h3>Linux Users</h3>
-            <p>You may need to make the AppImage executable with appropriate permissions before running.</p>
-            <h2>Next Steps</h2>
-            <p>Ready to dive deeper? Explore our other tutorials:</p>
-            <ul>
-                <li><a href="/blog/how-to-use-onnx-models.html">How to Use ONNX Models</a></li>
-                <li><a href="/blog/audio-quality-optimization.html">Audio Quality Optimization</a></li>
-                <li><a href="/blog/best-rvc-models-2024.html">Best RVC Models in 2024</a></li>
-            </ul>
-            <a href="/" class="cta">Download Momentum Free</a>
-            <footer>
-                <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-                <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-                <p>&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-            </footer>
         </article>
-    </div>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

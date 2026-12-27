@@ -3,352 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Voice AI & RVC Tutorials | Momentum</title>
-    <meta name="description" content="Expert tutorials, guides, and insights on voice AI, RVC technology, and voice conversion. Learn from comprehensive articles about ONNX models, deep learning, and more.">
-    <meta name="keywords" content="voice AI blog, RVC tutorials, voice conversion guides, AI voice articles, ONNX tutorials">
-    <meta name="author" content="Momentum Team">
+    <title>Voice Conversion Guides and Tutorials | Momentum</title>
+    <meta name="description" content="Practical guides to AI voice conversion with RVC: first steps, pitch, ONNX models, training, live use, and consent.">
+    <meta name="author" content="Omarkanj">
+    <meta name="theme-color" content="#ffd400">
     <link rel="canonical" href="https://momentumrvc.app/blog/">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-
-    <!-- Open Graph -->
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Blog - Voice AI & RVC Tutorials">
-    <meta property="og:description" content="Expert tutorials and guides on voice AI, RVC technology, and voice conversion.">
+    <meta property="og:title" content="Voice Conversion Guides and Tutorials">
+    <meta property="og:description" content="Practical guides to AI voice conversion with RVC: first steps, pitch, ONNX models, training, live use, and consent.">
     <meta property="og:url" content="https://momentumrvc.app/blog/">
     <meta property="og:site_name" content="Momentum">
     <meta property="og:image" content="https://momentumrvc.app/icon.png">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Blog - Voice AI & RVC Tutorials">
-    <meta name="twitter:description" content="Expert tutorials and guides on voice AI and RVC technology.">
-    <meta name="twitter:image" content="https://momentumrvc.app/icon.png">
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0a0a0a; background: #fafafa; }
-        header { background: white; border-bottom: 1px solid #e5e5e5; padding: 20px 0; margin-bottom: 40px; }
-        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
-        .logo { width: 40px; height: 40px; }
-        .brand { font-size: 20px; font-weight: 600; text-decoration: none; color: #0a0a0a; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-        h1 { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
-        .subtitle { font-size: 18px; color: #737373; margin-bottom: 48px; }
-        .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; }
-        .post-card { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 24px; transition: transform 0.2s, box-shadow 0.2s; }
-        .post-card:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .post-title { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
-        .post-title a { color: #0a0a0a; text-decoration: none; }
-        .post-title a:hover { color: #525252; }
-        .post-excerpt { font-size: 14px; color: #525252; margin-bottom: 12px; line-height: 1.5; }
-        .post-meta { font-size: 13px; color: #737373; }
-        .category-tag { display: inline-block; background: #f5f5f5; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; margin-bottom: 12px; color: #525252; }
-        footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e5e5e5; text-align: center; color: #a3a3a3; font-size: 14px; }
-    </style>
+    <meta name="twitter:card" content="summary">
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3021888257093591"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="/icon.png" alt="Momentum Logo" class="logo">
-            <a href="/" class="brand">Momentum</a>
-        </div>
+    <header class="bar">
+        <a href="/" class="brand"><img src="/icon.png" alt="" width="36" height="36">Momentum</a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
     </header>
-
-    <div class="container">
-        <h1>Blog</h1>
-        <p class="subtitle">Tutorials, guides, and insights on voice AI, RVC technology, and voice conversion</p>
-
-        <div class="posts-grid">
-            <div class="post-card">
-                <span class="category-tag">Getting Started</span>
-                <h2 class="post-title"><a href="/blog/getting-started-voice-conversion.html">Getting Started with Voice Conversion</a></h2>
-                <p class="post-excerpt">Complete beginner's guide to voice conversion. Learn the basics of RVC and create your first voice transformation with Momentum.</p>
-                <p class="post-meta">April 20, 2024 • 10 min read</p>
+    <main>
+        <div class="mast">
+            <div class="mast-text">
+                <h1>Voice conversion, explained</h1>
+                <p class="lede">How to get a good result, how the technology works, and how to use it responsibly.</p>
             </div>
-
-            <div class="post-card">
-                <span class="category-tag">Tutorial</span>
-                <h2 class="post-title"><a href="/blog/what-is-rvc-voice-conversion.html">What is RVC Voice Conversion?</a></h2>
-                <p class="post-excerpt">Learn what RVC (Retrieval-based Voice Conversion) is, how it works, and why it's revolutionizing AI voice technology.</p>
-                <p class="post-meta">January 15, 2024 • 5 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Tutorial</span>
-                <h2 class="post-title"><a href="/blog/how-to-use-onnx-models.html">How to Use ONNX Models</a></h2>
-                <p class="post-excerpt">Complete tutorial on using ONNX models for RVC voice conversion with step-by-step implementation guide.</p>
-                <p class="post-meta">January 20, 2024 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Use Cases</span>
-                <h2 class="post-title"><a href="/blog/voice-ai-use-cases.html">10 Creative Voice AI Use Cases</a></h2>
-                <p class="post-excerpt">Discover innovative voice AI and RVC applications across industries from content creation to accessibility.</p>
-                <p class="post-meta">January 25, 2024 • 7 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Technical</span>
-                <h2 class="post-title"><a href="/blog/ai-voice-synthesis-explained.html">AI Voice Synthesis Explained</a></h2>
-                <p class="post-excerpt">Deep dive into AI voice synthesis technology and how neural networks generate realistic speech.</p>
-                <p class="post-meta">February 1, 2024 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Reviews</span>
-                <h2 class="post-title"><a href="/blog/best-rvc-models-2024.html">Best RVC Models in 2024</a></h2>
-                <p class="post-excerpt">Comprehensive guide to the best RVC voice conversion models, comparing quality, performance, and features.</p>
-                <p class="post-meta">February 5, 2024 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Tutorial</span>
-                <h2 class="post-title"><a href="/blog/voice-cloning-tutorial.html">Voice Cloning Tutorial</a></h2>
-                <p class="post-excerpt">Learn voice cloning from scratch with this comprehensive tutorial covering data preparation and model training.</p>
-                <p class="post-meta">February 10, 2024 • 12 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Comparison</span>
-                <h2 class="post-title"><a href="/blog/rvc-vs-traditional-tts.html">RVC vs Traditional TTS</a></h2>
-                <p class="post-excerpt">Compare RVC voice conversion with traditional text-to-speech and learn when to use each approach.</p>
-                <p class="post-meta">February 15, 2024 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Optimization</span>
-                <h2 class="post-title"><a href="/blog/audio-quality-optimization.html">Audio Quality Optimization</a></h2>
-                <p class="post-excerpt">Master audio quality optimization for RVC with professional preprocessing techniques and best practices.</p>
-                <p class="post-meta">February 20, 2024 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Advanced</span>
-                <h2 class="post-title"><a href="/blog/real-time-voice-conversion.html">Real-Time Voice Conversion</a></h2>
-                <p class="post-excerpt">Explore real-time voice conversion technology and its applications for live streaming and gaming.</p>
-                <p class="post-meta">February 25, 2024 • 7 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Guide</span>
-                <h2 class="post-title"><a href="/blog/pitch-control-guide.html">Pitch Control in Voice Conversion</a></h2>
-                <p class="post-excerpt">Master pitch control for perfect voice conversion with adjustment techniques and formant shifting.</p>
-                <p class="post-meta">March 1, 2024 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Technical</span>
-                <h2 class="post-title"><a href="/blog/deep-learning-voice-models.html">Deep Learning Voice Models</a></h2>
-                <p class="post-excerpt">Technical exploration of deep learning architectures powering modern voice conversion.</p>
-                <p class="post-meta">March 5, 2024 • 11 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Training</span>
-                <h2 class="post-title"><a href="/blog/voice-datasets-training.html">Voice Datasets for Training</a></h2>
-                <p class="post-excerpt">Learn how to create, prepare, and optimize voice datasets for training RVC models.</p>
-                <p class="post-meta">March 10, 2024 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Product</span>
-                <h2 class="post-title"><a href="/blog/momentum-features-guide.html">Momentum Features Guide</a></h2>
-                <p class="post-excerpt">Complete guide to Momentum's features for voice conversion and how to achieve professional results.</p>
-                <p class="post-meta">March 15, 2024 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Content Creation</span>
-                <h2 class="post-title"><a href="/blog/voice-conversion-for-creators.html">Voice Conversion for Content Creators</a></h2>
-                <p class="post-excerpt">How content creators can use voice conversion for YouTube, podcasts, and social media.</p>
-                <p class="post-meta">March 20, 2024 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Technical</span>
-                <h2 class="post-title"><a href="/blog/rvc-model-architecture-explained.html">RVC Model Architecture Explained</a></h2>
-                <p class="post-excerpt">Technical breakdown of RVC model architecture, understanding encoders, decoders, and retrieval mechanisms.</p>
-                <p class="post-meta">March 25, 2024 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Privacy</span>
-                <h2 class="post-title"><a href="/blog/voice-privacy-protection.html">Voice Privacy Protection</a></h2>
-                <p class="post-excerpt">Protect your identity with voice conversion for interviews, testimonials, and sensitive recordings.</p>
-                <p class="post-meta">April 1, 2024 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Troubleshooting</span>
-                <h2 class="post-title"><a href="/blog/troubleshooting-voice-conversion.html">Troubleshooting Voice Conversion</a></h2>
-                <p class="post-excerpt">Solve common voice conversion problems and fix robotic sound, artifacts, and quality issues.</p>
-                <p class="post-meta">April 5, 2024 • 11 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Gaming</span>
-                <h2 class="post-title"><a href="/blog/voice-conversion-gaming.html">Voice Conversion for Gaming</a></h2>
-                <p class="post-excerpt">Transform your gaming experience with voice conversion for character voices and roleplay.</p>
-                <p class="post-meta">April 10, 2024 • 7 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Future</span>
-                <h2 class="post-title"><a href="/blog/future-of-voice-ai.html">The Future of Voice AI</a></h2>
-                <p class="post-excerpt">Explore the future of voice AI and RVC technology with emerging trends and predictions.</p>
-                <p class="post-meta">April 15, 2024 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Getting Started</span>
-                <h2 class="post-title"><a href="/blog/rvc-for-podcasters-audio-enhancement.html">RVC for Podcasters: Enhancing Audio Content</a></h2>
-                <p class="post-excerpt">Learn how podcasters can use RVC technology to enhance audio quality, fix vocal errors, and create unique character voices.</p>
-                <p class="post-meta">January 01, 2026 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Advanced</span>
-                <h2 class="post-title"><a href="/blog/voice-conversion-virtual-reality.html">Voice Conversion in VR</a></h2>
-                <p class="post-excerpt">Explore the role of real-time voice conversion in enhancing immersion and identity in VR and metaverse environments.</p>
-                <p class="post-meta">January 04, 2026 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Ethics</span>
-                <h2 class="post-title"><a href="/blog/ethics-of-ai-voice-cloning.html">Ethics of AI Voice Cloning</a></h2>
-                <p class="post-excerpt">A comprehensive look at the ethical considerations surrounding AI voice cloning and how to use RVC responsibly.</p>
-                <p class="post-meta">January 07, 2026 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Education</span>
-                <h2 class="post-title"><a href="/blog/rvc-for-language-learning.html">RVC for Language Learning</a></h2>
-                <p class="post-excerpt">How RVC technology can help language learners perfect their pronunciation and accents through instant feedback.</p>
-                <p class="post-meta">January 10, 2026 • 11 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Technical</span>
-                <h2 class="post-title"><a href="/blog/low-latency-rvc-optimization.html">Low-Latency RVC Optimization</a></h2>
-                <p class="post-excerpt">Technical guide on optimizing RVC inference for real-time applications like gaming and live calls.</p>
-                <p class="post-meta">January 13, 2026 • 12 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Training</span>
-                <h2 class="post-title"><a href="/blog/create-high-quality-rvc-training-data.html">Creating High-Quality Training Data</a></h2>
-                <p class="post-excerpt">Step-by-step guide to recording and cleaning audio data for training the best possible RVC models.</p>
-                <p class="post-meta">January 16, 2026 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Streaming</span>
-                <h2 class="post-title"><a href="/blog/voice-conversion-for-streamers.html">Voice Conversion for Streamers</a></h2>
-                <p class="post-excerpt">Enhance your live streams with real-time voice conversion. Tips for setup, performance, and viewer interaction.</p>
-                <p class="post-meta">January 19, 2026 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Comparison</span>
-                <h2 class="post-title"><a href="/blog/rvc-vs-svc-comparison.html">RVC vs. SVC: Differences</a></h2>
-                <p class="post-excerpt">A detailed comparison between Retrieval-based Voice Conversion (RVC) and Singing Voice Conversion (SVC).</p>
-                <p class="post-meta">January 22, 2026 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Privacy</span>
-                <h2 class="post-title"><a href="/blog/voice-anonymization-privacy-rvc.html">Voice Anonymization for Privacy</a></h2>
-                <p class="post-excerpt">How to use RVC to protect your identity online by anonymizing your vocal characteristics.</p>
-                <p class="post-meta">January 25, 2026 • 11 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Industry</span>
-                <h2 class="post-title"><a href="/blog/rvc-in-film-animation-dubbing.html">RVC in Film and Dubbing</a></h2>
-                <p class="post-excerpt">How RVC is revolutionizing the dubbing and localization industry for film and animation.</p>
-                <p class="post-meta">January 28, 2026 • 12 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Technical</span>
-                <h2 class="post-title"><a href="/blog/fine-tuning-rvc-vocal-characteristics.html">Fine-Tuning RVC Models</a></h2>
-                <p class="post-excerpt">Advanced techniques for fine-tuning RVC models to capture specific vocal nuances and styles.</p>
-                <p class="post-meta">January 31, 2026 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Tutorial</span>
-                <h2 class="post-title"><a href="/blog/integrating-rvc-with-obs.html">Integrating RVC with OBS</a></h2>
-                <p class="post-excerpt">A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.</p>
-                <p class="post-meta">February 03, 2026 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Music</span>
-                <h2 class="post-title"><a href="/blog/rvc-for-music-production-ai-vocals.html">RVC for Music Production</a></h2>
-                <p class="post-excerpt">How musicians and producers are using RVC to create vocal demos, harmonies, and unique soundscapes.</p>
-                <p class="post-meta">February 06, 2026 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Basics</span>
-                <h2 class="post-title"><a href="/blog/pitch-shifting-vs-voice-conversion.html">Pitch Shifting vs. Voice Conversion</a></h2>
-                <p class="post-excerpt">Understand the technical and practical differences between traditional pitch shifting and AI-powered voice conversion.</p>
-                <p class="post-meta">February 09, 2026 • 11 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Industry</span>
-                <h2 class="post-title"><a href="/blog/impact-of-rvc-on-voice-acting.html">Impact of RVC on Voice Acting</a></h2>
-                <p class="post-excerpt">An analysis of how RVC technology is changing the landscape for professional voice actors and agencies.</p>
-                <p class="post-meta">February 12, 2026 • 12 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Mobile</span>
-                <h2 class="post-title"><a href="/blog/rvc-on-mobile-devices-guide.html">RVC on Mobile Devices</a></h2>
-                <p class="post-excerpt">Practical tips and workarounds for running RVC voice conversion on smartphones and tablets.</p>
-                <p class="post-meta">February 15, 2026 • 8 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Enterprise</span>
-                <h2 class="post-title"><a href="/blog/scaling-rvc-enterprise-applications.html">Scaling RVC Applications</a></h2>
-                <p class="post-excerpt">Architectural guide for businesses looking to implement RVC voice conversion at scale in the cloud.</p>
-                <p class="post-meta">February 18, 2026 • 9 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Community</span>
-                <h2 class="post-title"><a href="/blog/community-rvc-models-resource-guide.html">Community RVC Models Guide</a></h2>
-                <p class="post-excerpt">Where to find and how to safely use community-created RVC models from the web.</p>
-                <p class="post-meta">February 21, 2026 • 10 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Translation</span>
-                <h2 class="post-title"><a href="/blog/real-time-voice-translation-ai.html">Real-Time Voice Translation</a></h2>
-                <p class="post-excerpt">How RVC can be combined with translation AI to enable seamless cross-lingual communication in your own voice.</p>
-                <p class="post-meta">February 24, 2026 • 11 min read</p>
-            </div>
-
-            <div class="post-card">
-                <span class="category-tag">Security</span>
-                <h2 class="post-title"><a href="/blog/protect-voice-unauthorized-ai-cloning.html">Protecting Your Voice from AI Cloning</a></h2>
-                <p class="post-excerpt">Defensive strategies and tools to prevent your voice from being scraped and cloned by AI without your consent.</p>
-                <p class="post-meta">February 27, 2026 • 12 min read</p>
-            </div>
+            <svg class="voiceprint" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 57.0L4 40.0L8 64.7L12 33.1L16 70.6L20 34.8L24 65.9L28 32.6L32 66.1L36 25.1L40 64.9L44 31.9L48 68.0L52 38.2L56 57.3L60 49.0L64 50.8L68 48.9L72 51.0L76 46.2L80 55.6L84 43.2L88 59.2L92 38.4L96 58.7L100 38.8L104 60.9L108 32.2L112 65.8L116 32.1L120 69.3L124 36.5L128 68.6L132 32.4L136 66.6L140 34.2L144 63.7L148 38.0L152 60.6L156 34.9L160 62.1L164 39.5L168 61.2L172 44.2L176 56.1L180 47.7L184 51.2L188 48.8L192 51.4L196 49.1L200 51.3L204 45.9L208 62.6L212 36.5L216 67.4L220 33.1L224 73.9L228 24.1L232 74.8L236 22.5L240 72.6L244 28.1L248 77.0L252 25.6L256 74.5L260 21.0L264 73.5L268 22.7L272 67.5L276 35.5L280 62.2L284 37.9L288 61.4L292 43.5L296 51.0L300 49.0L304 50.8L308 48.6L312 58.2L316 34.8L320 64.0L324 25.9L328 73.4L332 29.9L336 80.8L340 18.9L344 80.1L348 24.1L352 69.4L356 32.0L360 66.5L364 41.0L368 58.0L372 49.2L376 51.1L380 47.0L384 57.4L388 40.6L392 63.9L396 36.2L400 62.1L404 29.4L408 66.1L412 31.1L416 68.7L420 24.6L424 73.5L428 28.2L432 72.5L436 22.4L440 65.2L444 29.6L448 64.8L452 26.3L456 63.8L460 30.5L464 63.5L468 34.3L472 65.4L476 40.7L480 56.8L484 47.0L488 51.1L492 48.7L496 51.3L500 49.2L504 50.8L508 45.3L512 55.9L516 37.4L520 65.2L524 34.3L528 68.5L532 35.2L536 68.6L540 29.3L544 70.5L548 23.7L552 67.9L556 32.1L560 75.0L564 32.2L568 75.3L572 28.6L576 67.0L580 36.7L584 62.2L588 36.0L592 58.6L596 44.8L600 50.8L604 49.0L608 51.1L612 48.8L616 50.8L620 40.9L624 62.8L628 36.0L632 67.3L636 20.2L640 82.4L644 18.0L648 74.8L652 21.3L656 81.2L660 27.9L664 73.0L668 27.5L672 67.0L676 41.4L680 51.0L684 49.2L688 51.4L692 49.0L696 56.4L700 37.9L704 61.0L708 37.3L712 64.4L716 24.4L720 69.9L724 31.8L728 79.0L732 20.9L736 76.6L740 24.9L744 72.7L748 22.3L752 86.7L756 15.4L760 74.7L764 25.5L768 83.6L772 23.3L776 71.3L780 29.3L784 66.6L788 33.9L792 60.6L796 38.2L800 54.0L804 48.8L808 51.0L812 48.8L816 51.3L820 44.1L824 59.5L828 35.2L832 71.5L836 32.0L840 76.5L844 16.0L848 81.9L852 11.9L856 81.7L860 16.7L864 88.1L868 23.9L872 75.9L876 17.1L880 76.5L884 23.6L888 75.3L892 30.0L896 65.5L900 35.6L904 59.7L908 45.0L912 51.2L916 49.2L920 50.8L924 41.1L928 68.3L932 30.1L936 76.1L940 20.0L944 88.1L948 21.9L952 76.9L956 18.4L960 78.0L964 25.3L968 76.5L972 34.3L976 63.7L980 43.7L984 51.4L988 48.9L992 51.1L996 49.2L1000 50.8L1004 45.4L1008 56.3L1012 39.6L1016 65.2L1020 34.5L1024 68.7L1028 32.7L1032 75.1L1036 32.3L1040 68.1L1044 19.5L1048 77.6L1052 23.2L1056 82.4L1060 25.8L1064 69.0L1068 22.4L1072 66.9L1076 29.1L1080 69.6L1084 33.4L1088 72.5L1092 35.4L1096 66.6L1100 39.5L1104 60.0L1108 46.4L1112 51.0L1116 48.7L1120 51.2L1124 48.8L1128 53.5L1132 40.2L1136 61.4L1140 35.8L1144 68.2L1148 36.1L1152 63.7L1156 28.6L1160 75.3L1164 33.8L1168 76.4L1172 33.0L1176 69.2L1180 30.9L1184 73.7L1188 34.9L1192 64.0L1196 32.7L1200 64.0"/></svg>
         </div>
-
-        <footer>
-            <p><a href="/" style="color: #737373; text-decoration: none;">← Back to Home</a></p>
-            <p style="margin-top: 8px;"><a href="/privacy.html" style="color: #737373; text-decoration: none;">Privacy Policy</a></p>
-            <p style="margin-top: 16px;">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
-        </footer>
-    </div>
+        <section class="topic">
+            <h2><span>Start here</span></h2>
+            <ul>
+                <li><a href="/blog/getting-started-voice-conversion.html"><b>Your First Voice Conversion: A Beginner's Guide</b><small>2 min</small><span>Install Momentum, record a clip, convert it and fix the most common problems. A step-by-step first conversion for complete beginners.</span></a></li>
+                <li><a href="/blog/momentum-features-guide.html"><b>Momentum Guide: Every Control on the Main Screen</b><small>2 min</small><span>What each part of the Momentum app does, how to install it on Windows, macOS and Linux, and what the app does not do.</span></a></li>
+                <li><a href="/blog/how-to-use-onnx-models.html"><b>How to Use ONNX Models for Voice Conversion</b><small>3 min</small><span>What an ONNX voice model is, how it differs from a .pth file, how to check one before using it, and what to do when it will not load.</span></a></li>
+                <li><a href="/blog/pitch-control-guide.html"><b>Pitch Control in Voice Conversion: Find the Right Setting</b><small>3 min</small><span>Work out a sensible pitch shift from two numbers, then fine-tune it by ear. Includes a semitone table and fixes for common problems.</span></a></li>
+                <li><a href="/blog/audio-quality-optimization.html"><b>Audio Quality Optimization for Voice Conversion</b><small>3 min</small><span>How to record and clean up audio before converting it: noise, levels, room echo and file formats.</span></a></li>
+                <li><a href="/blog/troubleshooting-voice-conversion.html"><b>Troubleshooting Voice Conversion Issues: Complete Guide</b><small>3 min</small><span>Fixes for the most common voice conversion problems, including robotic sound, noise, wrong pitch and models that will not load.</span></a></li>
+                <li><a href="/blog/best-rvc-models-2024.html"><b>How to Choose an RVC Voice Model (and Avoid Bad Ones)</b><small>3 min</small><span>A practical way to judge an RVC voice model: what the file details mean, how to test it in ten minutes, and how to stay safe when downloading.</span></a></li>
+                <li><a href="/blog/community-rvc-models-resource-guide.html"><b>Community-Driven RVC Models: Resource Guide</b><small>3 min</small><span>Where to find and how to safely use community-created RVC models from the web.</span></a></li>
+            </ul>
+        </section>
+        <section class="topic">
+            <h2><span>How voice conversion works</span></h2>
+            <ul>
+                <li><a href="/blog/what-is-rvc-voice-conversion.html"><b>What Is RVC Voice Conversion? A Plain-English Guide</b><small>2 min</small><span>What RVC does to a recording, what it leaves alone, how it differs from pitch shifting and text-to-speech, and what you need to try it.</span></a></li>
+                <li><a href="/blog/rvc-model-architecture-explained.html"><b>RVC Model Architecture Explained, Part by Part</b><small>3 min</small><span>What is inside an RVC voice model, based on the project source code: content encoder, retrieval index, pitch, flow and generator.</span></a></li>
+                <li><a href="/blog/deep-learning-voice-models.html"><b>The Research Behind AI Voice Conversion: Five Papers Explained</b><small>3 min</small><span>HuBERT, ContentVec, RMVPE, VITS and HiFi-GAN in plain English, and the job each idea does inside an RVC voice converter.</span></a></li>
+                <li><a href="/blog/pitch-shifting-vs-voice-conversion.html"><b>Pitch Shifting vs. Voice Conversion Explained</b><small>3 min</small><span>Understand the technical and practical differences between traditional pitch shifting and AI-powered voice conversion.</span></a></li>
+                <li><a href="/blog/rvc-vs-svc-comparison.html"><b>RVC vs. SVC: Understanding the Differences</b><small>3 min</small><span>A detailed comparison between Retrieval-based Voice Conversion (RVC) and Singing Voice Conversion (SVC).</span></a></li>
+                <li><a href="/blog/rvc-vs-traditional-tts.html"><b>RVC vs Traditional TTS: Which is Better for Voice AI?</b><small>3 min</small><span>Voice conversion starts from a recording and text-to-speech starts from text. How to decide which one your project needs.</span></a></li>
+                <li><a href="/blog/ai-voice-synthesis-explained.html"><b>AI Voice Synthesis Explained: From Text to Speech</b><small>2 min</small><span>How computers turn text into natural-sounding speech, from early systems to today's neural networks.</span></a></li>
+                <li><a href="/blog/future-of-voice-ai.html"><b>The Future of Voice AI: Trends and Predictions</b><small>3 min</small><span>Where voice conversion and speech synthesis seem to be heading, what already works, and what is still unsolved.</span></a></li>
+            </ul>
+        </section>
+        <section class="topic">
+            <h2><span>Making a voice model</span></h2>
+            <ul>
+                <li><a href="/blog/voice-cloning-tutorial.html"><b>Voice Cloning Tutorial: Step-by-Step Guide for Beginners</b><small>3 min</small><span>How to train an RVC model of a voice you have permission to use, from recording to testing the result.</span></a></li>
+                <li><a href="/blog/create-high-quality-rvc-training-data.html"><b>How to Create High-Quality Training Data for RVC</b><small>3 min</small><span>How to record, clean and organize audio for training an RVC voice model.</span></a></li>
+                <li><a href="/blog/voice-datasets-training.html"><b>Voice Datasets for Training: Best Practices Guide</b><small>2 min</small><span>What makes a good voice dataset: how much audio you need, what to record, and how to prepare it.</span></a></li>
+                <li><a href="/blog/fine-tuning-rvc-vocal-characteristics.html"><b>Fine-Tuning RVC Models for Vocal Characteristics</b><small>3 min</small><span>Epochs, the index, base models and other choices that affect how closely an RVC model matches a voice.</span></a></li>
+            </ul>
+        </section>
+        <section class="topic">
+            <h2><span>Live and real-time</span></h2>
+            <ul>
+                <li><a href="/blog/real-time-voice-conversion.html"><b>Real-Time Voice Conversion: Where the Delay Comes From</b><small>3 min</small><span>Why live voice changers lag, how to work out the delay for your own setup, and when recording first gives a better result.</span></a></li>
+                <li><a href="/blog/low-latency-rvc-optimization.html"><b>Optimizing RVC Models for Low-Latency Performance</b><small>3 min</small><span>Where the delay in live RVC comes from and which settings, engines and drivers can reduce it.</span></a></li>
+                <li><a href="/blog/integrating-rvc-with-obs.html"><b>Integrating RVC with OBS for Live Streaming</b><small>3 min</small><span>A technical walkthrough of setting up RVC for use in OBS Studio for live broadcasts.</span></a></li>
+                <li><a href="/blog/voice-conversion-for-streamers.html"><b>Voice Conversion for Streamers: Real-Time Engagement</b><small>3 min</small><span>How to set up a converted voice for live streams, what delay to expect, and how to use it with your audience.</span></a></li>
+                <li><a href="/blog/voice-conversion-gaming.html"><b>Voice Conversion for Gaming: Live Chat or Recorded Lines?</b><small>2 min</small><span>Two different jobs need two different tools. How to make recorded voice lines for mods and videos, and what live voice chat needs instead.</span></a></li>
+                <li><a href="/blog/voice-conversion-virtual-reality.html"><b>Voice Conversion in Virtual Reality and Metaverses</b><small>3 min</small><span>What a converted voice adds to social VR, how much delay to expect, and the rules to follow.</span></a></li>
+                <li><a href="/blog/rvc-on-mobile-devices-guide.html"><b>How to Use RVC on Mobile Devices: A Guide</b><small>3 min</small><span>Practical tips and workarounds for running RVC voice conversion on smartphones and tablets.</span></a></li>
+                <li><a href="/blog/scaling-rvc-enterprise-applications.html"><b>Scaling RVC Inference for Enterprise Applications</b><small>3 min</small><span>Architectural guide for businesses looking to implement RVC voice conversion at scale in the cloud.</span></a></li>
+            </ul>
+        </section>
+        <section class="topic">
+            <h2><span>Consent, privacy and safety</span></h2>
+            <ul>
+                <li><a href="/blog/ethics-of-ai-voice-cloning.html"><b>The Ethics of AI Voice Cloning: Best Practices</b><small>3 min</small><span>A comprehensive look at the ethical considerations surrounding AI voice cloning and how to use RVC responsibly.</span></a></li>
+                <li><a href="/blog/protect-voice-unauthorized-ai-cloning.html"><b>Protecting Your Voice from Unauthorized AI Cloning</b><small>3 min</small><span>What you can do to make your voice harder to clone, where each method falls short, and what to do if it happens.</span></a></li>
+                <li><a href="/blog/voice-privacy-protection.html"><b>Voice Privacy Protection with AI Voice Conversion</b><small>3 min</small><span>How voice conversion can disguise a speaker in interviews and recordings, and why it does not guarantee anonymity.</span></a></li>
+                <li><a href="/blog/voice-anonymization-privacy-rvc.html"><b>Voice Anonymization for Online Privacy using RVC</b><small>3 min</small><span>What RVC can and cannot hide about your identity, and how to use it as one layer of protection.</span></a></li>
+            </ul>
+        </section>
+        <section class="topic">
+            <h2><span>Putting it to use</span></h2>
+            <ul>
+                <li><a href="/blog/voice-ai-use-cases.html"><b>10 Creative Voice AI Use Cases</b><small>2 min</small><span>Ten ways to use voice AI, from game characters and audiobooks to accessibility, with notes on consent and disclosure.</span></a></li>
+                <li><a href="/blog/voice-conversion-for-creators.html"><b>Voice Conversion for Content Creators: Complete Guide</b><small>3 min</small><span>Ideas and a simple workflow for using voice conversion in videos, podcasts and social posts.</span></a></li>
+                <li><a href="/blog/rvc-for-podcasters-audio-enhancement.html"><b>RVC for Podcasters: Enhancing Audio Content</b><small>3 min</small><span>How podcasters can use RVC voice conversion for character voices and some repair work, and where it falls short.</span></a></li>
+                <li><a href="/blog/rvc-for-music-production-ai-vocals.html"><b>RVC for Music Production: AI Vocals in Songs</b><small>3 min</small><span>How to use RVC for vocal demos, harmonies and sound design, and why permission matters.</span></a></li>
+                <li><a href="/blog/rvc-in-film-animation-dubbing.html"><b>The Role of RVC in Film and Animation Dubbing</b><small>3 min</small><span>How RVC voice conversion could be used in dubbing and localization for film and animation.</span></a></li>
+                <li><a href="/blog/impact-of-rvc-on-voice-acting.html"><b>The Impact of RVC on the Voice Acting Industry</b><small>3 min</small><span>What voice conversion could mean for voice actors: new kinds of work, lost work, consent and contracts.</span></a></li>
+                <li><a href="/blog/rvc-for-language-learning.html"><b>RVC for Language Learning: Accent Training</b><small>3 min</small><span>How RVC voice conversion can create practice recordings for pronunciation and accent training, and what it cannot do.</span></a></li>
+                <li><a href="/blog/real-time-voice-translation-ai.html"><b>Real-Time Voice Translation using RVC and AI</b><small>3 min</small><span>How speech recognition, translation and voice conversion could work together to translate you in your own voice.</span></a></li>
+            </ul>
+        </section>
+    </main>
+    <footer class="foot">
+        <div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+        <p class="foot-mark" aria-hidden="true">Momentum</p>
+        <p class="foot-small">&copy; <span id="year">2026</span> Momentum. All rights reserved.</p>
+    </footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
